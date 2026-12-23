@@ -1,23 +1,15 @@
-<!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Góc vui học của bé</title><meta name="robots" content="noindex"><meta name="theme-color" content="#8b4fe0">
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#8b4fe0">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
-<style>
-:root{color-scheme:light}*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:linear-gradient(#bfe0ff,#cdb5ff 55%,#9a78ec) fixed;color:#33155f;font:500 19px/1.35 "Baloo 2",system-ui,sans-serif;display:grid;place-items:center;padding:24px 16px}
-main{width:100%;max-width:520px;display:grid;gap:16px;text-align:center}
-img{border-radius:28%;width:min(46vw,190px);margin:auto}h1{margin:0;font-weight:800;text-wrap:balance;font-size:clamp(34px,10vw,50px);line-height:1.05;color:#5b2aa8}
-a{display:block;text-decoration:none;color:#fff;border-radius:28px;padding:18px 22px;font-size:17px;background:linear-gradient(#a56cf5,#7f43d6);box-shadow:0 7px 0 #5b2aa8,inset 0 3px 0 #fff6}
-a+a{background:linear-gradient(#45a7ff,#1b7fe0);box-shadow:0 7px 0 #0b5cae,inset 0 3px 0 #fff6}a b{display:block;font-size:28px;font-weight:800;line-height:1.1}
-label{font-weight:700}input{display:block;width:100%;margin-top:6px;font:700 22px "Baloo 2",system-ui,sans-serif;text-align:center;color:#33155f;border:0;border-radius:20px;min-height:56px;background:#fff}
-:focus-visible{outline:4px solid #ffcf3f;outline-offset:2px}
-</style></head><body><main>
-<img src="icon.png" alt=""><h1>Góc vui học của bé</h1>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@500;700;800&display=swap"><link rel="stylesheet" href="chung.css">
+<title>Góc vui học của bé</title>
+<style>body{overflow-y:auto;user-select:auto}main{height:auto;min-height:100%;text-align:center;gap:14px;max-width:720px;justify-content:center;padding-block:20px}
+h1{font-weight:800;font-size:clamp(34px,9.6vw,54px);line-height:1.05;color:var(--tim2)}#av{width:min(34vw,150px);height:min(34vw,150px);margin:auto}
+label{font-weight:700}input{display:block;width:min(100%,360px);margin:4px auto 0;font:700 22px "Baloo 2",system-ui,sans-serif;text-align:center;color:var(--ink);border:0;border-radius:20px;min-height:54px;background:#fff}
+.menu{flex:none;overflow:visible;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));text-align:center}.menu>:first-child{grid-column:1/-1;background:linear-gradient(#a56cf5,#7f43d6);color:#fff;box-shadow:0 6px 0 #5b2aa8}.menu>:first-child b{color:#fff;font-size:26px}.menu>*{font-size:16px}.coin{margin:auto}</style></head><body><main>
+<div id="av"></div><h1>Góc vui học của bé</h1><div class="coin" aria-label="Số sao"><i id="st"></i><span class="cn"></span></div>
 <label for="ten">Tên của bé<input id="ten" maxlength="20" autocomplete="off" placeholder="Gõ tên bé ở đây"></label>
-<a href="do-choi.html"><b>Tiệm đồ chơi</b>Tính trong phạm vi 20, tập đọc, máy gắp</a>
-<a href="bong-bay.html"><b>Bóng bay</b>Cộng trừ trong phạm vi 10 và 20</a>
-</main><script>
-{const t=document.getElementById('ten');try{t.value=localStorage.getItem('ten-be')||''}catch{}
-t.oninput=()=>{try{localStorage.setItem('ten-be',t.value.trim())}catch{}}}
+<nav class="menu"><a href="do-choi.html"><i data-s="doll"></i><b>Tiệm đồ chơi</b>Toán phạm vi 20, tập đọc, máy gắp đồ chơi</a><a href="ve.html"><i data-s="butterfly"></i><b>Vẽ và tô màu</b>Tô tranh, học vẽ, tập viết</a><a href="tieng-anh.html"><i data-s="rainbow"></i><b>Tiếng Anh</b>Nghe, nói, đọc, ghép chữ</a><a href="kham-pha.html"><i data-s="dino"></i><b>Khám phá</b>Quy luật, đồng hồ, lật thẻ</a><a href="bong-bay.html"><i data-s="balloon"></i><b>Bóng bay</b>Cộng trừ 10 và 20</a></nav>
+</main><script src="chung.js"></script><script src="art.js"></script><script>
+{$('av').innerHTML=sp('cat');$('st').innerHTML=sp('star');$$('[data-s]').forEach(e=>e.innerHTML=sp(e.dataset.s));vesao();
+const t=$('ten');try{t.value=localStorage.getItem('ten-be')||''}catch{}t.oninput=()=>{try{localStorage.setItem('ten-be',t.value.trim())}catch{}}}
 </script></body></html>

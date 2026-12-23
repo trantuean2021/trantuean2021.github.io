@@ -65,7 +65,7 @@ main{position:relative;height:100%;overflow:hidden}
 <ellipse cx="200" cy="600" rx="180" ry="82" fill="url(#rg)"/>
 </svg>
 <div id="room"></div>
-<div class="bar"><h1>Tiệm đồ chơi __TEN__</h1><div class="coin" aria-label="Số sao"><i data-sp="star"></i><span class="cn">0</span></div><button class="ic snd" aria-label="Âm thanh"></button></div>
+<div class="bar"><a class="ic" href="index.html" aria-label="Trang chủ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Tiệm đồ chơi __TEN__</h1><div class="coin" aria-label="Số sao"><i data-sp="star"></i><span class="cn">0</span></div><button class="ic snd" aria-label="Âm thanh"></button></div>
 <div id="dock"><button class="big t" id="goM"><i data-sp="box"></i>Đóng hộp</button><button class="big x" id="goR"><i data-sp="book"></i>Tập đọc</button><button class="big v" id="goC"><i data-sp="claw"></i>Máy gắp</button><button class="big w" id="goA"><i data-sp="tag"></i>Tủ đồ chơi</button></div>
 </section>
 
@@ -525,6 +525,7 @@ $$('.snd').forEach(b=>b.onclick=()=>{S.sound=!S.sound;if(!S.sound)hush();save();
 $('goM').onclick=()=>show('math');$('goR').onclick=()=>show('read');$('goC').onclick=()=>show('claw');$('goA').onclick=()=>show('alb');
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.view==='home')room()},150)});
 
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 const start=d=>{try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}if(d&&d.view)Object.assign(S,d);
   if(!S.own){S.own={};for(const o of S.room)if(o.t!=='cat'&&o.t!=='dog')S.own[o.t]=(S.own[o.t]||0)+1;const seen=new Set();S.room=S.room.filter(o=>!seen.has(o.t)&&seen.add(o.t)).slice(0,ROOM)}
   S.rd??={};if(S.r&&S.r.v!==3)S.r=null;if(S.pz&&typeof S.pz[0]!=='object')S.pz=null;if(S.q&&S.q.v!==3)S.q=null;snd();show(S.view,true)};
