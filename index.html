@@ -53,6 +53,8 @@ main{position:relative;height:100%;overflow:hidden}
 #dock i{width:46px;height:46px;display:block}#dock .hot i{animation:pulse 1s infinite}
 #goC{grid-column:span 2;flex-direction:row!important;justify-content:center;gap:8px!important;font-size:clamp(19px,5.4vw,24px)!important}
 #dock a{text-decoration:none}
+#canh{position:absolute;left:16px;right:16px;top:74px;z-index:58;background:#fff;border-radius:16px;padding:8px 14px;font-size:15px;font-weight:700;text-align:center;max-width:560px;margin:auto}
+#ov textarea{position:relative;width:min(100%,420px);height:84px;border:0;border-radius:14px;padding:10px;font:13px monospace;color:var(--ink);background:#fff;word-break:break-all;user-select:text;-webkit-user-select:text}
 .k{--c:#ff9cc0;--c2:#ef5f92;--d:#b23765}.e{--c:#5fd39a;--c2:#27a567;--d:#15713f}.o{--c:#ffb566;--c2:#f5882b;--d:#b35a0f}
 @media (min-width:760px){#dock{grid-template-columns:repeat(8,minmax(0,1fr))}#dock .big{font-size:14px}}
 @media (max-height:480px){#dock{padding-block:6px 8px}#dock i{width:32px;height:32px}}
@@ -69,7 +71,7 @@ main{position:relative;height:100%;overflow:hidden}
 <path d="M88 92H312M100 92q-6 110-14 200 44-10 46-60 4-80 22-140zM300 92q6 110 14 200-44-10-46-60-4-80-22-140z" fill="#8b4fe0" stroke="#5b2aa8" stroke-width="3"/></g>
 <ellipse cx="200" cy="600" rx="180" ry="82" fill="url(#rg)"/>
 </svg>
-<div id="room"></div>
+<div id="room"></div><p id="canh" hidden></p>
 <div class="bar"><h1>Góc vui học của Tuệ An</h1><div class="coin" aria-label="Số sao"><i data-sp="star"></i><span class="cn">0</span></div><button class="ic snd" aria-label="Âm thanh"></button></div>
 <nav id="dock"><button class="big t" id="goM"><i data-sp="box"></i>Học toán</button><button class="big x" id="goR"><i data-sp="book"></i>Tập đọc</button><a class="big e" href="tieng-anh.html"><i data-sp="abc"></i>Tiếng Anh</a><a class="big k" href="ve.html"><i data-sp="pencil"></i>Vẽ, tô màu</a><a class="big o" href="kham-pha.html"><i data-sp="kinh"></i>Khám phá</a><button class="big v" id="goC"><i data-sp="claw"></i>Máy gắp</button><button class="big w" id="goA"><i data-sp="tag"></i>Tủ đồ</button></nav>
 </section>
@@ -184,7 +186,7 @@ main{position:relative;height:100%;overflow:hidden}
 #shelf>*{background:#fff;border-radius:20px;padding:8px 4px;text-align:center;font-weight:700;font-size:15px;line-height:1.15;box-shadow:0 4px 0 #5b2aa855}
 #shelf>div{background:#ffffff73;box-shadow:none}#shelf i{display:block;width:72px;height:72px;margin:0 auto 4px}#shelf .dark{filter:brightness(0);opacity:.28}#shelf small{display:block;font-size:13px;font-weight:500}
 </style>
-<section class="view" id="alb" hidden><div class="bar"><button class="ic hm" aria-label="Về phòng"></button><h1>Tủ đồ chơi</h1><div class="coin"><i data-sp="star"></i><span class="cn">0</span></div></div><p id="an"></p><div id="shelf"></div></section>
+<section class="view" id="alb" hidden><div class="bar"><button class="ic hm" aria-label="Về phòng"></button><h1>Tủ đồ chơi</h1><div class="coin"><i data-sp="star"></i><span class="cn">0</span></div></div><p id="an"></p><div id="shelf"></div><button class="big w" id="ch" style="min-height:48px;font-size:17px;flex:none">Bố mẹ: chuyển đồ chơi sang máy khác</button></section>
 <div id="ov" hidden></div>
 </main>
 
@@ -472,9 +474,24 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.v
 
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 addEventListener('hashchange',()=>{if(location.hash==='#may-gap')show('claw')});
+/* ===== Giữ đồ chơi của con: tự lưu trên máy, và chuyển máy bằng đường link ===== */
+let xin=false;addEventListener('pointerup',()=>{if(xin)return;xin=true;navigator.storage?.persist?.().catch(()=>{})}); // xin trình duyệt đừng tự dọn dữ liệu
+const goi=()=>btoa(JSON.stringify({c:S.coins,k:S.tk,o:S.own,r:S.room.map(o=>[o.t,Math.round(o.x),Math.round(o.y)]),d:S.rd})).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const so=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v)||0));
+function mo(m){const d=JSON.parse(atob(m.replace(/-/g,'+').replace(/_/g,'/'))),o={};for(const t of PZ){const n=so(d.o?.[t],999);if(n)o[t]=n}
+  const p=(Array.isArray(d.r)?d.r:[]).filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&Object.hasOwn(T,x[0])).slice(0,ROOM).map(x=>({t:x[0],x:Math.max(6,so(x[1],94)),y:Math.max(26,so(x[2],98))})),q={};
+  for(const k in LIB)q[k]=(Array.isArray(d.d?.[k])?d.d[k]:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<LIB[k].length);return{c:so(d.c,99999),k:so(d.k,99),o,p,q}}
+$('ch').onclick=()=>{const u=location.origin+location.pathname+'#nhan='+goi();over(`<h2>Chuyển sang máy khác</h2><p>Bố mẹ gửi link này sang máy kia rồi mở ra. Sao và đồ chơi của Tuệ An sẽ sang theo.</p><textarea readonly id="lk" aria-label="Link chuyển máy"></textarea><p id="lm" aria-live="polite"></p><div class="row"><button class="big v" id="o1">Chép link</button><button class="big x" id="o2">Đóng</button></div>`);$('lk').value=u;
+  $('o1').onclick=()=>{const xong=()=>{$('lm').textContent='Đã chép link!'};navigator.clipboard?.writeText(u).then(xong).catch(()=>{$('lk').select();$('lm').textContent='Bố mẹ giữ vào ô trên để chép link nhé.'})};$('o2').onclick=()=>{$('ov').hidden=true}};
+function nhan(){const m=location.hash.match(/^#nhan=([\w-]+)$/);if(!m)return;history.replaceState(null,'',location.pathname);let d;try{d=mo(m[1])}catch{return over('<h2>Link này bị thiếu, bố mẹ chép lại giúp con nhé!</h2><div class="row"><button class="big x" id="o2">Đóng</button></div>'),$('o2').onclick=()=>{$('ov').hidden=true}}
+  over(`<i>${sp('chest')}</i><h2>Đồ chơi của Tuệ An đến rồi!</h2><p>${Object.keys(d.o).length} món đồ chơi và ${d.c} sao. Đồ đang có trên máy này vẫn giữ nguyên.</p><div class="row"><button class="big v" id="o1">Nhận đồ chơi</button><button class="big x" id="o2">Để sau</button></div>`);
+  $('o2').onclick=()=>{$('ov').hidden=true};$('o1').onclick=()=>{S.coins=Math.max(S.coins,d.c);S.tk=Math.max(S.tk,d.k);for(const t in d.o)S.own[t]=Math.max(S.own[t]||0,d.o[t]);for(const p of d.p)if(S.room.length<ROOM&&!S.room.some(o=>o.t===p.t))S.room.push(p);for(const k in d.q)S.rd[k]=[...new Set([...(S.rd[k]||[]),...d.q[k]])];save();tone(WIN);confetti(50);show('home')}}
+addEventListener('hashchange',nhan);
+function canh(){let ok=true;try{localStorage.setItem('thu','1');ok=localStorage.getItem('thu')==='1';localStorage.removeItem('thu')}catch{ok=false}
+  const t=!ok?'Trình duyệt này không lưu được đồ chơi. Bố mẹ tắt chế độ ẩn danh rồi mở lại nhé.':/Zalo|FBAN|FBAV|Messenger|Instagram/i.test(navigator.userAgent)?'Bố mẹ mở trang này bằng Chrome hoặc Safari để đồ chơi của con không bị mất nhé.':'';$('canh').textContent=t;$('canh').hidden=!t}
 const start=d=>{try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}if(d&&d.view)Object.assign(S,d);
   if(!S.own){S.own={};for(const o of S.room)if(o.t!=='cat'&&o.t!=='dog')S.own[o.t]=(S.own[o.t]||0)+1;const seen=new Set();S.room=S.room.filter(o=>!seen.has(o.t)&&seen.add(o.t)).slice(0,ROOM)}
-  S.rd??={};if(S.r&&S.r.v!==3)S.r=null;if(S.pz&&typeof S.pz[0]!=='object')S.pz=null;if(S.q&&S.q.v!==3)S.q=null;for(const o of S.room)if(o.t in T===false)o.t='ball';if(S.pz&&S.pz.length<spots.length)S.pz=null;if(location.hash==='#may-gap'){S.view='claw';history.replaceState(null,'','index.html')}snd();show(S.view,true)};
+  S.rd??={};if(S.r&&S.r.v!==3)S.r=null;if(S.pz&&typeof S.pz[0]!=='object')S.pz=null;if(S.q&&S.q.v!==3)S.q=null;for(const o of S.room)if(o.t in T===false)o.t='ball';if(S.pz&&S.pz.length<spots.length)S.pz=null;if(location.hash==='#may-gap'){S.view='claw';history.replaceState(null,'','index.html')}save();canh();snd();show(S.view,true);nhan()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
