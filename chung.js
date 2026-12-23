@@ -11,8 +11,8 @@ function confetti(n=40){for(let i=0;i<n;i++){const e=document.createElement('div
 /* sao dùng chung với Tiệm đồ chơi, nên học ở đâu cũng đổi được lượt gắp */
 const KHO='tiem-do-choi',sao=()=>kho.get(KHO,{}).coins||0,vesao=()=>$$('.cn').forEach(e=>e.textContent=sao());
 let BAI='';/* tên bài đang học, để ghi vào nhật ký */
-function thuong(n,again,note=''){NK.sao(n);NK.bai(window.MONHOC?.(),BAI||$('ti').textContent);const s=kho.get(KHO,{});s.coins=(s.coins||0)+n;kho.set(KHO,s);vesao();tone([...WIN,1319]);confetti();say(`${TEN} giỏi quá! Thưởng ${n} sao!`);
-  document.body.insertAdjacentHTML('beforeend',`<div id="ov"><i>${sp('star')}</i><h2>Thưởng ${n} sao!</h2><p>${esc(TEN)} đang có ${s.coins} sao.${note?'<br>'+note:''}</p><div class="row"><button class="big x" id="o1">Học tiếp</button><a class="big v" href="index.html#may-gap">Đi gắp đồ chơi</a></div></div>`);
+function thuong(n,again,note=''){NK.sao(n);NK.bai(window.MONHOC?.(),BAI||$('ti').textContent);const s=kho.get(KHO,{});s.coins=(s.coins||0)+n;kho.set(KHO,s);vesao();if(n){tone([...WIN,1319]);confetti()}say(n?`${TEN} giỏi quá! Thưởng ${n} sao!`:'Lần này chưa được sao. Mình làm lại thật kỹ nhé!');
+  document.body.insertAdjacentHTML('beforeend',`<div id="ov"><i>${sp('star')}</i><h2>${n?`Thưởng ${n} sao!`:'Lần này chưa được sao'}</h2><p>${esc(TEN)} đang có ${s.coins} sao.${note?'<br>'+note:''}</p><div class="row"><button class="big x" id="o1">Học tiếp</button><a class="big v" href="vui-choi.html">Đi chơi, nhận quà</a></div></div>`);
   $('o1').onclick=()=>{$('ov').remove();again()}}
 const LOA='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.500 9q2 3 0 6M19.500 6.500q4 5.500 0 11"/></svg>',LUI='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 let back=null,tm=[];const later=(f,ms)=>tm.push(setTimeout(f,ms));
@@ -20,12 +20,21 @@ function dau(){document.querySelector('main').insertAdjacentHTML('afterbegin',`<
 addEventListener('pageshow',e=>{if(e.persisted)vesao()});
 const tieude=(t,b)=>{BAI='';$('ti').textContent=t;back=b;tm.forEach(clearTimeout);tm=[]};
 /* make() trả về {ask, say:[lời, ngôn ngữ], o:[đáp án], ok, cols, tip} */
-function quiz(n,make,stars,done){let i=0,wrong=0;const V=$('view');
+/* chờ giọng đọc nói xong hẳn (hoặc đủ giờ để đọc chữ) rồi mới chạy tiếp */
+function docxong(t,fn,l='vi'){const co=t&&say(t,l,l==='en'?.8:.92),b=performance.now(),min=co?1600:Math.max(2600,String(t||'').length*70);const k=()=>{const d=performance.now()-b;d<min||(co&&syn.speaking&&d<25000)?later(k,200):later(fn,co?900:300)};later(k,min)}
+/* hết lượt thử: 4 đáp án được sai 3 lần, 3 đáp án được 2 lần, 2 đáp án được 1 lần. Bấm mò hết các ô thì không bao giờ được tính là đúng */
+const luotsai=n=>Math.min(3,n-1),saocon=(sao,hong,n)=>hong?Math.max(hong>n/2?0:1,Math.round(sao*(n-hong)/n)):sao;
+function quiz(n,make,stars,done,kq){let i=0,wrong=0,hong=0;const V=$('view');
   const one=()=>{let sc=0;const q=make(i),talk=()=>q.say&&say(...q.say);let lock=false;
     V.innerHTML=`<div class="pg"><i style="width:${i/n*100}%"></i></div><div class="ask">${q.ask}</div><p class="say" aria-live="polite">${q.msg||''}</p><div class="ops" style="grid-template-columns:repeat(${q.cols||q.o.length},minmax(0,1fr))">${q.o.map((h,j)=>`<button data-j="${j}">${h}</button>`).join('')}</div>`;
     later(talk,250);V.querySelectorAll('.hear').forEach(b=>b.onclick=talk);
-    V.querySelector('.ops').onclick=e=>{const b=e.target.closest('button');if(!b||lock)return;const m=V.querySelector('.say');b.blur();
-      if(+b.dataset.j===q.ok){lock=true;NK.cau(window.MONHOC?.(),!sc);tone(WIN,.09);m.textContent=q.tip||pick(['Đúng rồi!','Giỏi quá!','Tuyệt vời!','Chính xác!']);if(q.full)V.querySelector('.ask').innerHTML=q.full;if(q.after)say(...q.after);later(()=>{i++;i<n?one():thuong(stars+(wrong?0:1),done,wrong?'':'Đúng hết ngay lần đầu, thêm 1 sao!')},q.wait||1300)}
-      else{wrong++;sc=1;tone([260,220],.16);m.textContent=q.no||'Chưa đúng, con thử lại nhé!';b.classList.remove('no');void b.offsetWidth;b.classList.add('no');if(q.say&&q.say[1]==='en')later(talk,500)}}};
+    const tiep=()=>{tm.forEach(clearTimeout);tm=[];syn?.cancel();i++;if(i<n)return one();const st=saocon(stars,hong,n)+(wrong?0:1),g=kq?kq(wrong):'';thuong(st,done,[wrong?hong?`Có ${hong} câu chưa làm được.`:'':'Đúng hết ngay lần đầu, thêm 1 sao!',g].filter(Boolean).join('<br>'))};
+    const xong=dung=>{lock=true;tm.forEach(clearTimeout);tm=[];NK.cau(window.MONHOC?.(),dung&&!sc);const o=V.querySelector('.ops'),h=o.offsetHeight,O=o.children[q.ok],r=V.querySelector('.ask .q');if(q.full)V.querySelector('.ask').innerHTML=q.full;else if(r){r.innerHTML=(O.querySelector('i')||O).innerHTML;r.classList.add('ra')}
+      const loi=q.vi||q.tip||'',m=dung?pick(['Đúng rồi!','Giỏi quá!','Tuyệt vời!','Chính xác!']):'Câu này chưa được rồi. Mình cùng xem nhé!';dung?tone(WIN,.09):tone([330,262],.2);V.querySelector('.say').textContent=m;
+      o.outerHTML=`<div class="giai ${dung?'':'hong'}" style="min-height:${h}px"><div class="dap">${q.o[q.ok]}</div><p>${loi||'Đáp án đúng đây nhé!'}</p><button class="big v">${i<n-1?'Câu tiếp':'Xem kết quả'}</button></div>`;V.querySelector('.giai button').onclick=tiep;
+      const noi=`${dung?'Đúng rồi!':'Câu này chưa được rồi.'} ${loi.replace(/<[^>]+>/g,' ').replace(/−/g,' trừ ').replace(/\+/g,' cộng ').replace(/=/g,' bằng ')}`;if(q.after&&q.after[1]==='en')docxong(q.after[0],()=>docxong(q.v||'',tiep),'en');else docxong(noi,tiep)};
+    V.querySelector('.ops').onclick=e=>{const b=e.target.closest('button');if(!b||lock)return;b.blur();
+      if(+b.dataset.j===q.ok)return xong(true);wrong++;sc++;if(sc>=luotsai(q.o.length)){hong++;return xong(false)}
+      lock=true;later(()=>{lock=false},700);tone([260,220],.16);V.querySelector('.say').textContent=`${q.no||'Chưa đúng, con nghĩ kỹ rồi chọn lại nhé!'} Còn ${luotsai(q.o.length)-sc} lần thử.`;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');if(q.say&&q.say[1]==='en')later(talk,600)}};
   one()}
 const chonsai=(all,ok,n)=>{const s=mix(all.filter(x=>x!==ok)).slice(0,n-1);return mix([ok,...s])};

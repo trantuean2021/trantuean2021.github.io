@@ -22,6 +22,10 @@ main{height:100%;max-width:880px;margin:auto;padding:12px 16px 16px;display:flex
 .say{min-height:1.4em;text-align:center;font-weight:700;font-size:18px;line-height:1.25;flex:none}
 .ops{display:grid;gap:10px;flex:none}.ops button{background:#fff;border-radius:20px;min-height:64px;padding:6px 10px;font-weight:700;font-size:24px;line-height:1.15;box-shadow:0 5px 0 #33155f33;display:grid;place-items:center}
 .ops i{width:min(20vw,13vh,104px,100%);aspect-ratio:1;display:block}.no{animation:shake .15s 3}
+/* lời giải sau mỗi câu */
+.giai{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:#dff7e6;border-radius:24px;padding:12px 16px;flex:none}.giai.hong{background:#ffe9d6}.giai p{font-weight:700;font-size:18px;line-height:1.3;text-wrap:pretty}.giai .dap{background:#fff;border-radius:18px;min-width:64px;min-height:64px;padding:6px 10px;display:grid;place-items:center;font-weight:800;font-size:26px;text-align:center}.giai .dap>i{width:min(18vw,90px);height:min(18vw,90px);display:block}.giai .dap .many i{width:34px;height:34px}.giai .dap .num{font-size:44px}
+.ask .q.ra{background:#5fd39a!important;color:var(--ink)!important;animation:pop .5s;padding:4px}
+@media (max-width:739px){.giai{grid-template-columns:auto minmax(0,1fr)}.giai .big{grid-column:1/-1}}@media (min-width:740px){.giai p{font-size:24px}.giai .dap{font-size:36px;min-width:96px;min-height:96px}}
 #ov{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#2a1260e0;color:#fff;text-align:center;padding:20px}
 #ov i{width:min(44vw,28vh,200px);aspect-ratio:1;animation:pop .6s}#ov h2{font-weight:800;font-size:clamp(30px,8vw,44px);line-height:1.1}#ov .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .cf{position:fixed;top:-24px;width:14px;height:20px;border-radius:4px;animation:fall 3s linear forwards;z-index:90;pointer-events:none}

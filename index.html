@@ -51,7 +51,7 @@ main{position:relative;height:100%;overflow:hidden}
 #dock::before{content:"";position:absolute;inset:0 -100vw;background:linear-gradient(#7a4fd0,#4a2a9c);border-top:7px solid #f6c48b;z-index:-1}
 #dock .big{padding:5px 2px 8px;font-size:clamp(14px,3.9vw,18px);white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:0}
 #dock i{width:46px;height:46px;display:block}#dock .hot i{animation:pulse 1s infinite}
-#goC{grid-column:span 2;flex-direction:row!important;justify-content:center;gap:8px!important;font-size:clamp(19px,5.4vw,24px)!important}
+#goC{grid-column:span 2;font-size:clamp(15px,4.4vw,21px)!important}
 #dock a{text-decoration:none}
 #gio{display:flex;align-items:center;gap:5px;background:#fff;border-radius:24px;height:44px;padding:0 13px 0 5px;font-weight:800;font-size:16px;text-decoration:none;color:var(--ink);box-shadow:0 3px 0 #33155f2e;white-space:nowrap;position:absolute;left:0;top:58px}#gio i{width:34px;height:34px;display:block}
 #goV{position:relative}#goV .kh{position:absolute;right:6px;top:4px;width:26px!important;height:26px!important}#goV.k0>i:first-child{opacity:.55}
@@ -75,7 +75,7 @@ main{position:relative;height:100%;overflow:hidden}
 </svg>
 <div id="room"></div><p id="canh" hidden></p>
 <div class="bar"><h1>Góc vui học của Tuệ An</h1><a id="gio" href="ket-qua.html" aria-label="Xem kết quả học hôm nay"><i data-sp="clock"></i><span></span></a><div class="coin" aria-label="Số sao"><i data-sp="star"></i><span class="cn">0</span></div><button class="ic snd" aria-label="Âm thanh"></button></div>
-<nav id="dock"><button class="big t" id="goM"><i data-sp="box"></i>Học toán</button><button class="big x" id="goR"><i data-sp="book"></i>Tập đọc</button><a class="big e" href="tieng-anh.html"><i data-sp="abc"></i>Tiếng Anh</a><a class="big k" id="goV" href="ve.html"><i data-sp="pencil"></i><i class="kh" data-sp="khoa"></i>Vẽ, tô màu</a><a class="big o" href="kham-pha.html"><i data-sp="kinh"></i>Khám phá</a><button class="big v" id="goC"><i data-sp="claw"></i>Máy gắp</button><button class="big w" id="goA"><i data-sp="tag"></i>Tủ đồ</button></nav>
+<nav id="dock"><button class="big t" id="goM"><i data-sp="box"></i>Học toán</button><button class="big x" id="goR"><i data-sp="book"></i>Tập đọc</button><a class="big e" href="tieng-anh.html"><i data-sp="abc"></i>Tiếng Anh</a><a class="big k" id="goV" href="ve.html"><i data-sp="pencil"></i><i class="kh" data-sp="khoa"></i>Vẽ, tô màu</a><a class="big o" href="kham-pha.html"><i data-sp="kinh"></i>Khám phá</a><a class="big v" id="goC" href="vui-choi.html"><i data-sp="game"></i>Khu vui chơi</a><button class="big w" id="goA"><i data-sp="tag"></i>Tủ đồ</button></nav>
 </section>
 
 <style>
@@ -192,7 +192,7 @@ main{position:relative;height:100%;overflow:hidden}
 <div id="ov" hidden></div>
 </main>
 
-<script src="nhatky.js"></script><link rel="stylesheet" href="khung.css"><script src="khung.js"></script><script src="art.js"></script>
+<script src="nhatky.js"></script><link rel="stylesheet" href="khung.css"><script src="khung.js"></script><script src="art.js"></script><script src="do.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),$$=q=>[...document.querySelectorAll(q)],rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)],mix=a=>[...a].map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
@@ -200,7 +200,6 @@ const $=i=>document.getElementById(i),$$=q=>[...document.querySelectorAll(q)],rn
 $$('[data-sp]').forEach(e=>e.innerHTML=sp(e.dataset.sp));
 
 /* tên, cách gọi khi đếm, chuyển động, âm thanh */
-const T={bear:['Gấu bông','gấu bông','jump',[392,523]],bunny:['Thỏ bông','thỏ bông','jump',[659,880]],cat:['Bạn mèo','bạn mèo','jump',[700,900,620]],dog:['Bạn chó','bạn chó','jump',[300,240,300]],duck:['Vịt vàng','bạn vịt','jump',[440,392,440]],car:['Ô tô','ô tô','drive',[330,330]],train:['Tàu hỏa','tàu hỏa','drive',[520,520,390]],plane:['Máy bay','máy bay','fly',[260,330,440,550]],rocket:['Tên lửa','tên lửa','fly',[220,330,494,740]],ball:['Quả bóng','quả bóng','jump',[250,350]],drum:['Cái trống','cái trống','jump',[130,130,98]],robot:['Rô bốt','rô bốt','jump',[600,450,750]],doll:['Búp bê','búp bê','jump',[587,740,880]],kite:['Cái diều','cái diều','fly',[494,587,740]],top:['Con quay','con quay','spin',[700,740,784,830]],xylo:['Đàn gõ','cái đàn','jump',[523,587,659,698,784,880]],balloon:['Bóng bay','bóng bay','fly',[660,880]],bowl:['Bát cơm','bát cơm','jump',[523,659]],panda:['Gấu trúc','gấu trúc','jump',[392,494]],pig:['Heo đất','heo đất','jump',[260,310,260]],frog:['Ếch xanh','ếch xanh','jump',[180,240,180]],elephant:['Voi con','voi con','jump',[196,294,392]],unicorn:['Kỳ lân','kỳ lân','fly',[784,988,1175,1568]],penguin:['Chim cánh cụt','chim cánh cụt','jump',[620,520,620]],turtle:['Rùa con','rùa con','drive',[220,220]],dino:['Khủng long','khủng long','jump',[110,95,130]],ship:['Tàu thủy','tàu thủy','drive',[196,196]],heli:['Trực thăng','trực thăng','fly',[240,300,240,300,240,300]],fire:['Xe cứu hỏa','xe cứu hỏa','drive',[880,660,880,660]],digger:['Máy xúc','máy xúc','drive',[140,170,140]],blocks:['Khối gỗ','khối gỗ','jump',[330,440,550]],tumbler:['Lật đật','lật đật','jump',[523,392,523]],house:['Nhà búp bê','nhà búp bê','jump',[659,784,988]],piano:['Đàn piano','đàn piano','jump',[523,587,659,784,659,523]],guitar:['Đàn ghi ta','đàn ghi ta','jump',[196,247,294,392]],crown:['Vương miện','vương miện','jump',[784,988,1318]],wand:['Đũa phép','đũa phép','spin',[988,1175,1397,1760]],butterfly:['Bươm bướm','bươm bướm','fly',[880,988,880]],fish:['Cá xanh','cá xanh','drive',[440,554]],cake:['Bánh kem','bánh kem','jump',[523,659,784]],icecream:['Kem ốc quế','kem ốc quế','jump',[784,659]],sun:['Mặt trời bông','mặt trời bông','spin',[523,659,784]],moon:['Trăng bông','trăng bông','fly',[392,494]],cloud:['Mây bông','mây bông','fly',[440,494]],flower:['Hoa tím','bông hoa tím','jump',[587,740]],rainbow:['Cầu vồng','cầu vồng','jump',[523,587,659,698,784]],bag:['Ba lô','ba lô','jump',[330,392]],clock:['Đồng hồ','đồng hồ','jump',[880,660,880,660]],apple:['Táo đỏ','quả táo đỏ','jump',[494,587]],baby:['Em bé búp bê','em bé búp bê','jump',[700,600,700]],lion:['Sư tử','sư tử','jump',[147,131,110]],fox:['Cáo cam','cáo cam','jump',[440,587,440]],koala:['Gấu túi','gấu túi','jump',[330,294]],monkey:['Khỉ con','khỉ con','jump',[660,880,660,880]],cow:['Bò sữa','bò sữa','jump',[165,147]],sheep:['Cừu bông','cừu bông','jump',[370,330,370]],owl:['Cú mèo','cú mèo','fly',[392,330]],chick:['Gà con','gà con','jump',[1047,1175,1047]],whale:['Cá voi','cá voi','drive',[196,247,165]],octopus:['Bạch tuộc','bạch tuộc','jump',[262,311,262]],crab:['Cua đỏ','cua đỏ','drive',[523,523,523]],snail:['Ốc sên','ốc sên','drive',[220]],bee:['Ong vàng','ong vàng','fly',[466,494,466,494,466]],ladybug:['Bọ rùa','bọ rùa','drive',[587,659]],giraffe:['Hươu cao cổ','hươu cao cổ','jump',[294,440,587]],ufo:['Đĩa bay','đĩa bay','fly',[600,700,800,700,600]],sub:['Tàu ngầm','tàu ngầm','drive',[523,262]],bus:['Xe buýt','xe buýt','drive',[349,349]],castle:['Lâu đài','lâu đài','jump',[523,659,784,1047]],chest:['Rương kho báu','rương kho báu','jump',[784,988,1175,1568]],gem:['Kim cương','kim cương','spin',[1319,1568,1976]],camera:['Máy ảnh','máy ảnh','jump',[1200,900]],teapot:['Ấm trà','ấm trà','jump',[880,988,1047]],astro:['Phi hành gia','phi hành gia','fly',[262,330,392,523]],princess:['Công chúa','công chúa','jump',[659,784,988,1319]],mermaid:['Nàng tiên cá','nàng tiên cá','jump',[587,740,880,1175]],trumpet:['Kèn vàng','kèn vàng','jump',[392,523,659,784]],game:['Tay cầm trò chơi','tay cầm trò chơi','jump',[660,880,1320]]};
 const SHOP=['fox','koala','monkey','owl','chick','octopus','crab','bee','ladybug','bus','sheep','cow','bear','car','doll','duck','robot','rocket','plane','ball','top','bunny','kite','panda','pig','frog','elephant','penguin','turtle','dino','ship','fire','tumbler'];
 
 /* ===== Trạng thái ===== */
@@ -280,7 +279,12 @@ function take(i){const q=S.q;if(q.ph!=='move')return;
 function ask(){const q=S.q;q.ph='wait';$('act').innerHTML='';later(()=>{q.ph='ans';q.msg='';drawQ();say(text(q))},900)}
 function badge(el){if(!el||el.querySelector('b'))return;el.insertAdjacentHTML('beforeend',`<b>${++cnt}</b>`);tone([330+cnt*26],.1);say(String(cnt),false,1.15)}
 function recount(){cnt=0;$$('.cell b').forEach(b=>b.remove());$$('.cell .sp').forEach((s,i)=>later(()=>badge(s.parentNode),i*560))}
-function oops(m){S.q.sai=1;clear();tone([260,220],.16,'sine');S.q.msg=m;$('mt').firstChild.textContent=m;say(m);later(recount,2600)}
+/* chờ giọng đọc nói xong rồi mới sang câu mới */
+function sau(min,fn){const b=performance.now();const k=()=>{const d=performance.now()-b;S.sound&&syn?.speaking&&d<20000?later(k,250):later(fn,500)};later(k,min)}
+/* giải thích bằng cách tròn chục */
+function giai(a,b,tru){if(tru){const n=a-b,x=a-10;return a>10&&n<10&&x>0?`${a} bớt ${x} còn 10, bớt tiếp ${b-x} còn ${n}`:a>10&&n>=10?`${a-10} bớt ${b} còn ${n-10}, thêm chục là ${n}`:`${a} bớt ${b} còn ${n}`}const n=a+b;return a<10&&n>10?`${a} thêm ${10-a} là 10, thêm ${n-10} nữa là ${n}`:a>=10&&n<20&&a>10?`${a-10} cộng ${b} bằng ${n-10}, thêm chục là ${n}`:`${a} thêm ${b} là ${n}`}
+function hong(){const q=S.q;q.ph='done';q.open=true;NK.cau('toan',false);clear();const tru=q.ty==='sub'||q.ty==='cmp'&&q.op==='-',g=q.ty==='two'?`${giai(q.a,q.b)}. Rồi ${giai(q.a+q.b,q.c,1)}`:giai(q.a,q.b,tru)+(q.ty==='cmp'?`, ${q.n>q.m?'lớn hơn':q.n<q.m?'bé hơn':'bằng'} ${q.m}`:q.ty==='miss'?`. Cần thêm ${q.b}`:'');q.msg=`Câu này chưa được rồi. ${g}.`;if(q.ty==='miss')q.cells=q.cells.map((_,i)=>i<q.a?1:i<q.n?2:0);drawQ();$('act').innerHTML='<button class="big v" id="cx">Câu tiếp</button>';$('cx').onclick=()=>{hush();clear();newQ()};tone([330,262],.2,'sine');say(q.msg);sau(5200,newQ)}
+function oops(m){S.q.sai=(S.q.sai||0)+1;if(S.q.sai>=(S.q.ty==='miss'?3:2))return hong();clear();tone([260,220],.16,'sine');S.q.msg=m;$('mt').firstChild.textContent=m;say(m);later(recount,2600)}
 function win(){const q=S.q;NK.cau('toan',!q.sai);if(++toanDem%5===0)NK.bai('toan','Làm xong 5 phép tính');q.ph='done';q.open=true;const m=pick(['Đúng rồi!','Giỏi quá!','Tuyệt vời!','Tuệ An siêu quá!']),e=q.ty==='sub'||q.ty==='cmp'&&q.op==='-'?`${q.a} trừ ${q.b}`:`${q.a} cộng ${q.b}`,l=q.ty==='two'?`${e} trừ ${q.c} bằng ${q.n}`:q.ty==='cmp'?`${e} bằng ${q.n}, ${q.n>q.m?'lớn hơn':q.n<q.m?'bé hơn':'bằng'} ${q.m}`:`${e} bằng ${q.n}`;
   clear();q.msg=`${m} ${l}.`;drawQ();$('act').innerHTML=`<div style="width:110px;height:110px" class="new">${sp('star')}</div>`;say(q.msg);earn(1,newQ)}
 function drag(e,k,hit,fn){ // chạm = làm luôn, kéo = thả đúng chỗ mới tính
@@ -294,14 +298,14 @@ $('tray').onpointerdown=e=>{const c=e.target.closest('.cell');if(!c||c.disabled)
 $('act').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=S.q;
   if(e.detail===0&&b.id==='sup')return put();
   if(b.id==='send'){const have=q.a+q.mv;if(have===q.n)return win();return oops(have<q.n?`Hình như chưa đủ ${q.n}. Mình đếm lại nhé!`:`Hơi nhiều hơn ${q.n} rồi. Mình đếm lại nhé!`)}
-  if(b.dataset.v&&q.ph==='ans'&&!b.disabled){if(b.dataset.v===ans(q))return win();q.sai=1;if(q.ty==='cmp'){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');clear();tone([260,220],.16,'sine');q.msg=`Con tính ${q.a} ${O(q.op)} ${q.b} trước, rồi so với ${q.m} nhé!`;$('mt').firstChild.textContent=q.msg;return say(q.msg)}q.open=true;q.msg='Gần đúng rồi! Mở nắp ra, mình cùng đếm lại nhé.';drawQ();oops(q.msg)}};
+  if(b.dataset.v&&q.ph==='ans'&&!b.disabled){if(b.dataset.v===ans(q))return win();if(q.ty==='cmp'){q.sai=(q.sai||0)+1;if(q.sai>=2)return hong();b.classList.remove('no');void b.offsetWidth;b.classList.add('no');clear();tone([260,220],.16,'sine');q.msg=`Con tính ${q.a} ${O(q.op)} ${q.b} trước, rồi so với ${q.m} nhé!`;$('mt').firstChild.textContent=q.msg;return say(q.msg)}q.open=true;q.msg='Gần đúng rồi! Mở nắp ra, mình cùng đếm lại nhé.';drawQ();oops(q.msg)}};
 $('tray').onclick=e=>{const c=e.target.closest('.cell');if(e.detail===0&&c&&!c.disabled)take(+c.dataset.i)};
 $('mt').onclick=()=>say(S.q.msg);
 
 /* ===== Nhận sao ===== */
 let toanDem=0;
 function earn(n,next){NK.sao(n);const old=S.coins;S.coins+=n;save();coins();tone(WIN);
-  later(()=>{if(Math.floor(S.coins/COST)>Math.floor(old/COST))offer(next);else next()},3300)}
+  sau(2600,()=>{if(Math.floor(S.coins/COST)>Math.floor(old/COST))offer(next);else next()})}
 function offer(next){tone([...WIN,1319]);confetti(24);say('Tuệ An đủ sao rồi! Đi gắp đồ chơi thôi!');
   over(`<i>${sp('claw')}</i><h2>Đủ sao rồi, đi gắp đồ chơi!</h2><div class="row"><button class="big v" id="o1">Gắp ngay</button><button class="big x" id="o2">Để dành sao</button></div>`);
   $('o1').onclick=()=>show('claw');$('o2').onclick=()=>{$('ov').hidden=true;next()}}
@@ -372,8 +376,8 @@ function drawR(){
 function step(){const r=S.r;stop();clear();r.i++;r.hit=[];r.tries=0;r.bad=[];r.p=0;r.back=false;r.t=Date.now();note='';if(r.i>=r.steps.length)return finish();drawR()}
 function finish(){
   const r=S.r,seen=S.rd[r.k];if(seen)for(const i of[].concat(r.id))if(!seen.includes(i))seen.push(i);
-  const perfect=!r.wrong,quick=r.heard>=4&&r.fast>=r.heard*.7,n=2+perfect+quick;S.coins+=n;NK.sao(n);NK.bai('viet',r.k==='truyen'||r.k==='tho'||r.k==='cau'?`${KIND[r.k][0]}: ${r.title}`:KIND[r.k][0]);S.r=null;save();coins();tone([...WIN,1319]);confetti(50);say(`Tuệ An đọc xong rồi! Thưởng ${n} sao!`);
-  over(`<i>${sp('star')}</i><h2>Thưởng ${n} sao!</h2><p>Đọc xong cả bài: 2 sao${perfect?'<br>Trả lời đúng ngay lần đầu: thêm 1 sao':''}${quick?'<br>Đọc nhanh và đúng: thêm 1 sao':''}</p><div class="row">${S.coins>=COST?'<button class="big v" id="o1">Đi gắp đồ chơi</button>':''}<button class="big x" id="o2">Đọc bài nữa</button></div>`);
+  const nq=r.steps.filter(z=>z.t!=='line').length,perfect=!r.wrong,quick=r.heard>=4&&r.fast>=r.heard*.7,n=Math.max((r.loi||0)>nq/2?0:1,2-(r.loi?1:0))+perfect+quick;S.coins+=n;NK.sao(n);NK.bai('viet',r.k==='truyen'||r.k==='tho'||r.k==='cau'?`${KIND[r.k][0]}: ${r.title}`:KIND[r.k][0]);S.r=null;save();coins();tone([...WIN,1319]);confetti(50);say(n?`Tuệ An đọc xong rồi! Thưởng ${n} sao!`:'Con đọc lại bài thật kỹ rồi làm lại nhé!');
+  over(`<i>${sp('star')}</i><h2>${n?`Thưởng ${n} sao!`:'Lần này chưa được sao'}</h2><p>${r.loi?`Có ${r.loi} câu chưa trả lời được, con đọc kỹ hơn nhé!`:'Đọc xong cả bài: 2 sao'}${perfect?'<br>Trả lời đúng ngay lần đầu: thêm 1 sao':''}${quick?'<br>Đọc nhanh và đúng: thêm 1 sao':''}</p><div class="row">${S.coins>=COST?'<button class="big v" id="o1">Đi gắp đồ chơi</button>':''}<button class="big x" id="o2">Đọc bài nữa</button></div>`);
   if($('o1'))$('o1').onclick=()=>show('claw');$('o2').onclick=()=>show('read')}
 const need=()=>cur().x.split(' ').length;
 function passed(){const r=S.r,ms=Date.now()-t0;r.heard++;if(ms<1500+need()*700)r.fast++;r.hit=[...Array(need()).keys()];stop();note=pick(['Đúng rồi!','Đọc hay quá!','Giỏi lắm!','Chuẩn luôn!']);tone([523,784]);drawR();$('mic').hidden=true;later(step,1100)}
@@ -402,23 +406,23 @@ $('again').onclick=()=>{S.r.back=!S.r.back;drawR()};
 $('rb').onclick=()=>S.r?(clear(),hush(),menu()):show('home');
 $('lib').onclick=e=>{const b=e.target.closest('[data-k]');if(b){newR(b.dataset.k)}};
 $('opts').onclick=e=>{const b=e.target.closest('button'),r=S.r;if(!b||!r||r.lock)return;const s=cur();b.blur();
-  const no=m=>{r.wrong++;r.sc=1;note=m;tone([260,220],.16,'sine');$('msg').textContent=m;b.classList.remove('no');void b.offsetWidth;b.classList.add('no')};
+  const no=m=>{r.wrong++;r.sc=(r.sc||0)+1;if(r.sc>=(s.t==='q'?2:3)){r.loi=(r.loi||0)+1;r.sc=0;NK.cau('viet',false);$('opts').style.pointerEvents='none';tone([330,262],.2,'sine');const d=s.t==='q'?`Đáp án đúng là: ${s.ok}.`:`Con phải chạm: ${s.seq.map(i=>T[s.g[i]][1]).join(', rồi ')}.`;note='';$('msg').textContent=`Câu này chưa được rồi. ${d}`;[...$('opts').children].forEach((x,i)=>{x.style.opacity=(s.t==='q'?x.dataset.o===s.ok:s.seq.includes(i))?1:.3});say($('msg').textContent);return sau(3600,()=>{$('opts').style.pointerEvents='';step()})}note=m;tone([260,220],.16,'sine');$('msg').textContent=m;b.classList.remove('no');void b.offsetWidth;b.classList.add('no')};
   const yes=()=>{NK.cau('viet',!r.sc);r.sc=0;tone(WIN);$('msg').textContent=pick(['Đúng rồi!','Chính xác!','Giỏi quá!']);r.i0=r.i;$('opts').style.pointerEvents='none';later(()=>{$('opts').style.pointerEvents='';step()},1000)};
   if(s.t==='q'){b.dataset.o===s.ok?yes():no(s.rid?'Chưa đúng. Con đọc lại câu đố xem nào!':'Chưa đúng. Con xem lại bài nhé!');return}
   if(+b.dataset.g===s.seq[r.p]){r.p++;b.classList.remove('jump');void b.offsetWidth;b.classList.add('jump');tone([523+r.p*120]);if(r.p===s.seq.length)yes()}else{r.p=0;no('Chưa đúng rồi. Con đọc lại từ đầu nhé!')}};
 
 /* ===== Máy gắp: có trượt, có tuột, có đồ chơi hiếm ===== */
-const COST=5,TRIES=3,RARE=['unicorn','crown','dino','house','heli','wand','castle','princess','mermaid','astro','ufo','gem','chest','lion'];
+const COST=5,TRIES=3;
 let busy=false,dir=0,raf=0,len=26,th=0,tv=0,v0=0,run=0;
 const PZ=Object.keys(T).filter(t=>t!=='cat'&&t!=='dog');
 const spots=[[31,0],[45,0],[59,0],[73,0],[87,0],[38,1],[52,1],[66,1],[80,1],[45,2],[59,2],[73,2]];
-function draw1(used){const c=PZ.filter(t=>!used.includes(t)),n=c.filter(t=>!S.own[t]);return pick(n.length&&Math.random()<.75?n:c)}
+function draw1(used){const nh=used.filter(lahop).length;if(nh<4&&Math.random()<.42)return'h_'+pick(['tim','tim','la','xanh','hong','hong','trung','trung','tui','vang','ruong']);const c=PZ.filter(t=>!used.includes(t)),n=c.filter(t=>!S.own[t]);return pick(n.length&&Math.random()<.75?n:c)}
 function newClaw(){S.pz=[];for(const[x,y]of mix(spots))S.pz.push({t:draw1(S.pz.map(p=>p.t)),x,y,r:rnd(-16,16)});S.cx=52;drawC()}
 function odds(){let b=null;for(const p of S.pz){const d=Math.abs(p.x-S.cx)+(2-p.y)*.6;if(!b||d<b.d)b={p,d}}
-  if(!b||b.d>7.5)return{p:null,c:0};let c=.58-b.d*.07-(RARE.includes(b.p.t)?.17:0)+S.ms*.12;if(S.ms>=4)c=.97;return{p:b.p,c:Math.max(.08,Math.min(.97,c))}}
-function drawC(){coins();$('prizes').innerHTML=S.pz.map((p,i)=>`<div class="prize" data-i="${i}" style="left:${p.x}%;bottom:calc(27px + ${p.y} * min(11%,58px));z-index:${3-p.y};rotate:${p.r}deg">${sp(p.t)}${RARE.includes(p.t)?`<em>${sp('star')}</em>`:''}</div>`).join('');$('cg').innerHTML=sp('claw');$('held').innerHTML='';pose();stat()}
+  if(!b||b.d>7.5)return{p:null,c:0};let c=.58-b.d*.07-(RARE.includes(b.p.t)||/vang|ruong/.test(b.p.t)?.17:0)+S.ms*.12;if(S.ms>=4)c=.97;return{p:b.p,c:Math.max(.08,Math.min(.97,c))}}
+function drawC(){coins();$('prizes').innerHTML=S.pz.map((p,i)=>`<div class="prize" data-i="${i}" style="left:${p.x}%;bottom:calc(27px + ${p.y} * min(11%,58px));z-index:${3-p.y};rotate:${p.r}deg">${sp(p.t)}${RARE.includes(p.t)||/vang|ruong/.test(p.t)?`<em>${sp('star')}</em>`:''}</div>`).join('');$('cg').innerHTML=sp('claw');$('held').innerHTML='';pose();stat()}
 function pose(){$('cl').style.left=S.cx+'%';$('cable').style.height=len+'px';$('cl').style.rotate=th+'deg'}
-function stat(m){const o=odds(),pc=Math.round(o.c*100);$('tk').textContent=`Lượt gắp: ${S.tk}`;$('pct').textContent=busy?'':o.p?`Cơ hội gắp ${T[o.p.t][1]}: ${pc}%`:'Chưa trúng món nào';$('pow').firstChild.style.width=pc+'%';
+function stat(m){const o=odds(),pc=Math.round(o.c*100);$('tk').textContent=`Lượt gắp: ${S.tk}`;$('pct').textContent=busy?'':o.p?`Cơ hội gắp ${tenmon(o.p.t).toLowerCase()}: ${pc}%`:'Chưa trúng món nào';$('pow').firstChild.style.width=pc+'%';
   const can=S.tk>0||S.coins>=COST;$('drop').disabled=busy||!can;$('drop').textContent=S.tk>0||!can?'Gắp!':`Đổi ${COST} sao lấy ${TRIES} lượt`;$('drop').style.fontSize=S.tk>0||!can?'':'19px';
   if(m)$('cm').textContent=m;else if(!busy)$('cm').textContent=can?'Canh càng thật giữa món con thích!':`Con cần thêm ${COST-S.coins} sao nữa. Đi đọc bài hoặc đóng hộp nhé!`}
 function loop(){if(S.view!=='claw'){raf=0;return}const v=busy?0:dir*.62;S.cx=Math.max(23,Math.min(92,S.cx+v));tv+=-(v-v0)*3.2-th*.035-tv*.05;v0=v;th+=tv;if(matchMedia('(prefers-reduced-motion:reduce)').matches)th=0;if(!busy){pose();if(v)stat()}else $('cl').style.rotate=th+'deg';raf=requestAnimationFrame(loop)}
@@ -447,7 +451,8 @@ async function grab(){
   S.ms++;busy=false;th=0;S.cx=Math.max(23,S.cx);save();drawC();
   const m=fell?pick(['Ối, tuột mất rồi! Tiếc quá!','Suýt được rồi! Nó tuột mất!','Trơn quá, rơi mất rồi!']):'Trượt rồi! Con canh lại cho thật giữa nhé!';say(m);stat(m+(S.ms>=2?' Lần sau càng kẹp chặt hơn đấy!':''))}
 function won(p){
-  busy=false;const t=p.t,again=S.own[t];NK.qua(t);S.ms=0;S.own[t]=(S.own[t]||0)+1;S.pz.splice(S.pz.indexOf(p),1,{t:draw1(S.pz.map(z=>z.t)),x:pick([31,45,59,73,87]),y:0,r:rnd(-16,16)});
+  busy=false;S.ms=0;if(lahop(p.t)){S.pz.splice(S.pz.indexOf(p),1,{t:draw1(S.pz.map(z=>z.t)),x:59,y:0,r:rnd(-16,16)});const xs=mix(spots);S.pz.forEach((z,i)=>{[z.x,z.y]=xs[i]});S.cx=52;return moHop(p.t.slice(2),S.own,{say,tone,confetti,nhan:q=>{for(const t of q.do){NK.qua(t);S.own[t]=(S.own[t]||0)+1;if(S.room.length<ROOM&&!S.room.some(o=>o.t===t)){S.room.push({t,x:rnd(12,88),y:rnd(66,96)});fresh=S.room.length-1}}S.coins+=q.sao;save();coins()},nut:[['Đem về phòng',()=>show('home'),'v'],[S.tk?`Gắp tiếp, còn ${S.tk} lượt`:'Xem máy gắp',()=>show('claw',true),'x']]})}
+  const t=p.t,again=S.own[t];NK.qua(t);S.own[t]=(S.own[t]||0)+1;S.pz.splice(S.pz.indexOf(p),1,{t:draw1(S.pz.map(z=>z.t)),x:pick([31,45,59,73,87]),y:0,r:rnd(-16,16)});
   const xs=mix(spots);S.pz.forEach((z,i)=>{[z.x,z.y]=xs[i]});S.cx=52;
   let where='';if(!S.room.some(o=>o.t===t)){if(S.room.length<ROOM){S.room.push({t,x:rnd(12,88),y:rnd(66,96)});fresh=S.room.length-1}else where='<p>Phòng đầy rồi, đồ chơi được cất trong tủ.</p>'}
   save();coins();tone([...WIN,1319,1568]);confetti(70);say(`${T[t][0]}! Tuệ An giỏi quá!`);
@@ -472,7 +477,7 @@ function show(v,keep){clear();run++;busy=false;len=26;th=tv=0;stop();hush();S.vi
   if(v==='claw'){S.pz?.length?drawC():newClaw();if(!raf)raf=requestAnimationFrame(loop)}}
 $$('.hm').forEach(b=>{b.innerHTML=ICO.hm;b.onclick=()=>show('home')});$('model').innerHTML=spk(true);
 $$('.snd').forEach(b=>b.onclick=()=>{S.sound=!S.sound;if(!S.sound)hush();save();snd()});
-$('goM').onclick=()=>show('math');$('goR').onclick=()=>show('read');$('goC').onclick=()=>show('claw');$('goA').onclick=()=>show('alb');
+$('goM').onclick=()=>show('math');$('goR').onclick=()=>show('read');$('goA').onclick=()=>show('alb');
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.view==='home')room()},150)});
 
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
@@ -505,7 +510,7 @@ function canh(){let ok=true;try{localStorage.setItem('thu','1');ok=localStorage.
 const localStorage_get=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const start=d=>{try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}if(d&&d.view)Object.assign(S,d);
   if(!S.own){S.own={};for(const o of S.room)if(o.t!=='cat'&&o.t!=='dog')S.own[o.t]=(S.own[o.t]||0)+1;const seen=new Set();S.room=S.room.filter(o=>!seen.has(o.t)&&seen.add(o.t)).slice(0,ROOM)}
-  S.rd??={};if(S.r&&S.r.v!==3)S.r=null;if(S.pz&&typeof S.pz[0]!=='object')S.pz=null;if(S.q&&S.q.v!==3)S.q=null;for(const o of S.room)if(o.t in T===false)o.t='ball';if(S.pz&&S.pz.length<spots.length)S.pz=null;if(LOI[location.hash]){S.view=LOI[location.hash];history.replaceState(null,'','index.html')}save();canh();snd();show(S.view,true);nhan()};
+  S.rd??={};if(S.r&&S.r.v!==3)S.r=null;if(S.pz&&typeof S.pz[0]!=='object')S.pz=null;if(S.q&&S.q.v!==3)S.q=null;for(const o of S.room)if(o.t in T===false)o.t='ball';if(S.pz&&S.pz.length<spots.length||S.pz&&!S.pz.every(p=>lahop(p.t)?LH[p.t.slice(2)]:T[p.t]))S.pz=null;if(LOI[location.hash]){S.view=LOI[location.hash];history.replaceState(null,'','index.html')}save();canh();snd();show(S.view,true);nhan()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
