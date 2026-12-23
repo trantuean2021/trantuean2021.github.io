@@ -6,7 +6,7 @@
 <style>.seq{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.seq i{width:min(15vw,78px);height:min(15vw,78px);display:grid;place-items:center;font-style:normal}.seq .q{background:#eee4ff;border-radius:16px;font-size:34px;font-weight:800;color:var(--tim)}
 .dark svg{filter:brightness(0);opacity:.75}.vn{font-family:Andika,sans-serif;font-size:clamp(34px,10vw,60px);font-weight:700}
 #mem{flex:1;min-height:0;display:grid;gap:8px;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr}#mem button{background:linear-gradient(#a56cf5,#7f43d6);border-radius:18px;box-shadow:0 4px 0 #5b2aa8;display:grid;place-items:center;color:#fff;font-weight:800;font-size:34px;overflow:hidden}#mem .on{background:#fff}#mem i{width:min(17vw,11vh,110px);height:min(17vw,11vh,110px)}</style></head><body><main><div id="view"></div></main>
-<link rel="stylesheet" href="khung.css"><script src="khung.js"></script><script src="chung.js"></script><script src="art.js"></script><script>
+<script src="nhatky.js"></script><link rel="stylesheet" href="khung.css"><script src="khung.js"></script><script src="chung.js"></script><script src="art.js"></script><script>
 {
 const VAT=['bear','car','doll','duck','robot','rocket','plane','ball','bunny','kite','panda','pig','frog','elephant','penguin','turtle','dino','ship','apple','banana','cake','fish','flower','tree','sun','moon','cat','dog','butterfly','crown'];
 const TU=[['mèo','cat'],['chó','dog'],['gấu','bear'],['vịt','duck'],['thỏ','bunny'],['voi','elephant'],['rùa','turtle'],['cá','fish'],['táo','apple'],['chuối','banana'],['bánh','cake'],['nhà','house'],['trống','drum'],['diều','kite'],['hoa','flower'],['mây','cloud'],['trăng','moon'],['trứng','egg'],['sữa','milk'],['ghế','chair'],['bướm','butterfly'],['ếch','frog'],['tay','hand'],['tai','ear'],['cây','tree']];
@@ -26,6 +26,7 @@ function menu(){tieude('Góc khám phá',null);$('view').innerHTML='<div class="
 function chay(k){const g=G[k];tieude(g[0],menu);quiz(g[3],g[5],g[4],()=>chay(k))}
 function nho(){tieude('Lật thẻ',menu);const v=mix(VAT).slice(0,8),c=mix([...v,...v]);let a=null,lock=false,ok=0,n=0;$('view').innerHTML=`<p class="say">Lật hai thẻ giống nhau nhé!</p><div id="mem">${c.map((k,i)=>`<button data-i="${i}" aria-label="Thẻ ${i+1}">?</button>`).join('')}</div>`;
   $('mem').onclick=e=>{const b=e.target.closest('button');if(!b||lock||b.classList.contains('on'))return;b.classList.add('on');b.innerHTML=im(c[b.dataset.i]);tone([500],.08);if(!a){a=b;return}n++;const p=a;a=null;if(c[p.dataset.i]===c[b.dataset.i]){ok++;tone(WIN,.08);if(ok===8)later(()=>thuong(n<=16?3:2,nho,`Con lật ${n} lượt.`),900)}else{lock=true;later(()=>{for(const x of[p,b]){x.classList.remove('on');x.textContent='?'}lock=false},950)}}}
+window.MONHOC=()=>back&&!$('ov')?'kp':null;
 dau();menu();
 }
 </script></body></html>

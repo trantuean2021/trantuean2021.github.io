@@ -3,6 +3,7 @@
 - `index.html`: phòng đồ chơi, học toán, tập đọc, máy gắp, tủ đồ chơi
 - `tieng-anh.html`: tiếng Anh theo chủ đề
 - `ve.html`: vẽ, tô màu, tập viết
+- `ket-qua.html`: giờ học, kết quả từng ngày, cài đặt giờ vẽ của bố mẹ
 - `kham-pha.html`: quy luật, dãy số, đồng hồ, điền chữ, lật thẻ, đúng hay sai
 
 `art.js` là bộ hình vẽ, `chung.js` và `chung.css` là phần dùng chung. Số sao, tranh và đồ chơi lưu trên máy đang chơi.
