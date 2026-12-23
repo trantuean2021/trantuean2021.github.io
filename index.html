@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Góc vui học của bé</title><meta name="robots" content="noindex"><meta name="theme-color" content="#8b4fe0">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(#bfe0ff,#cdb5ff 55%,#9a78ec) fixed;color:#33155f;font:500 19px/1.35 "Baloo 2",system-ui,sans-serif;display:grid;place-items:center;padding:24px 16px}
+main{width:100%;max-width:520px;display:grid;gap:16px;text-align:center}
+img{border-radius:28%;width:min(46vw,190px);margin:auto}h1{margin:0;font-weight:800;text-wrap:balance;font-size:clamp(34px,10vw,50px);line-height:1.05;color:#5b2aa8}
+a{display:block;text-decoration:none;color:#fff;border-radius:28px;padding:18px 22px;font-size:17px;background:linear-gradient(#a56cf5,#7f43d6);box-shadow:0 7px 0 #5b2aa8,inset 0 3px 0 #fff6}
+a+a{background:linear-gradient(#45a7ff,#1b7fe0);box-shadow:0 7px 0 #0b5cae,inset 0 3px 0 #fff6}a b{display:block;font-size:28px;font-weight:800;line-height:1.1}
+label{font-weight:700}input{display:block;width:100%;margin-top:6px;font:700 22px "Baloo 2",system-ui,sans-serif;text-align:center;color:#33155f;border:0;border-radius:20px;min-height:56px;background:#fff}
+:focus-visible{outline:4px solid #ffcf3f;outline-offset:2px}
+</style></head><body><main>
+<img src="icon.png" alt=""><h1>Góc vui học của bé</h1>
+<label for="ten">Tên của bé<input id="ten" maxlength="20" autocomplete="off" placeholder="Gõ tên bé ở đây"></label>
+<a href="do-choi.html"><b>Tiệm đồ chơi</b>Tính trong phạm vi 20, tập đọc, máy gắp</a>
+<a href="bong-bay.html"><b>Bóng bay</b>Cộng trừ trong phạm vi 10 và 20</a>
+</main><script>
+{const t=document.getElementById('ten');try{t.value=localStorage.getItem('ten-be')||''}catch{}
+t.oninput=()=>{try{localStorage.setItem('ten-be',t.value.trim())}catch{}}}
+</script></body></html>
