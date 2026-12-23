@@ -1,12 +1,8 @@
-# Góc vui học của bé
+# Góc vui học của Tuệ An
 
-Các trò chơi học tiếng Việt cho trẻ mẫu giáo, chạy thẳng trên trình duyệt:
+- `index.html`: phòng đồ chơi, học toán, tập đọc, máy gắp, tủ đồ chơi
+- `tieng-anh.html`: tiếng Anh theo chủ đề
+- `ve.html`: vẽ, tô màu, tập viết
+- `kham-pha.html`: quy luật, dãy số, đồng hồ, điền chữ, lật thẻ, đúng hay sai
 
-- `do-choi.html`: tính trong phạm vi 20, tập đọc bằng micro, máy gắp đồ chơi
-- `ve.html`: tô tranh, tô theo phép tính, học vẽ, vẽ tự do, tập viết
-- `tieng-anh.html`: tiếng Anh theo chủ đề, nghe, nói, đọc, ghép chữ
-- `kham-pha.html`: quy luật, dãy số, đồng hồ, tìm bóng, điền chữ, lật thẻ, đúng hay sai
-- `bong-bay.html`: cộng trừ trong phạm vi 10 và 20
-
-`art.js` là bộ hình vẽ, `chung.js` và `chung.css` là phần dùng chung.
-Tên bé, số sao, tranh và đồ chơi chỉ lưu trên máy đang chơi.
+`art.js` là bộ hình vẽ, `chung.js` và `chung.css` là phần dùng chung. Số sao, tranh và đồ chơi lưu trên máy đang chơi.

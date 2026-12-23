@@ -1,7 +1,7 @@
 /* Phần dùng chung cho các góc học: giọng đọc, âm thanh, sao thưởng, bộ câu hỏi */
 const $=i=>document.getElementById(i),$$=q=>[...document.querySelectorAll(q)],rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)],mix=a=>[...a].map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const kho={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let TEN='Bé';try{TEN=(localStorage.getItem('ten-be')||'Bé').replace(/[^\p{L}\p{M} ]/gu,'').trim().slice(0,20)||'Bé'}catch{}
+const TEN='Tuệ An';
 const syn=window.speechSynthesis,giong=l=>{const v=syn?.getVoices().filter(v=>v.lang.toLowerCase().startsWith(l))||[];return l==='en'?v.find(x=>/en[-_]us/i.test(x.lang))||v[0]:v[0]};
 syn?.getVoices();
 function say(t,l='vi',rate=.88){const v=giong(l);if(!syn||!v)return false;try{syn.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=rate;u.pitch=1.1;syn.speak(u);return true}catch{return false}}
@@ -11,7 +11,7 @@ function confetti(n=40){for(let i=0;i<n;i++){const e=document.createElement('div
 /* sao dùng chung với Tiệm đồ chơi, nên học ở đâu cũng đổi được lượt gắp */
 const KHO='tiem-do-choi',sao=()=>kho.get(KHO,{}).coins||0,vesao=()=>$$('.cn').forEach(e=>e.textContent=sao());
 function thuong(n,again,note=''){const s=kho.get(KHO,{});s.coins=(s.coins||0)+n;kho.set(KHO,s);vesao();tone([...WIN,1319]);confetti();say(`${TEN} giỏi quá! Thưởng ${n} sao!`);
-  document.body.insertAdjacentHTML('beforeend',`<div id="ov"><i>${sp('star')}</i><h2>Thưởng ${n} sao!</h2><p>${esc(TEN)} đang có ${s.coins} sao.${note?'<br>'+note:''}</p><div class="row"><button class="big x" id="o1">Học tiếp</button><a class="big v" href="do-choi.html">Đi gắp đồ chơi</a></div></div>`);
+  document.body.insertAdjacentHTML('beforeend',`<div id="ov"><i>${sp('star')}</i><h2>Thưởng ${n} sao!</h2><p>${esc(TEN)} đang có ${s.coins} sao.${note?'<br>'+note:''}</p><div class="row"><button class="big x" id="o1">Học tiếp</button><a class="big v" href="index.html#may-gap">Đi gắp đồ chơi</a></div></div>`);
   $('o1').onclick=()=>{$('ov').remove();again()}}
 const LOA='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.500 9q2 3 0 6M19.500 6.500q4 5.500 0 11"/></svg>',LUI='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 let back=null,tm=[];const later=(f,ms)=>tm.push(setTimeout(f,ms));
