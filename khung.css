@@ -1,0 +1,41 @@
+/* Khung màn hình: vừa khít, không cuộn, chừa thanh trạng thái khi chạy như ứng dụng */
+html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+body>main{max-width:1090px;padding:calc(12px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+main .view{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom));padding-inline:max(16px,calc(50% - 530px))}
+main #home{padding-bottom:0}#home #dock{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+main:has(>.view){padding:0;max-width:none}
+.menu,#shelf{overflow:hidden!important;touch-action:manipulation!important;align-content:center!important;justify-content:center;padding:0!important}
+.menu>*,#shelf>*{display:flex!important;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;margin:0}
+.menu.xep i,#shelf.xep i{width:var(--i)!important;height:var(--i)!important;flex:none}.menu.xep>*{font-size:var(--f)}.menu.xep b{font-size:calc(var(--f)*1.32)}#shelf.xep>*{font-size:var(--f)}
+.menu>[hidden],#shelf>[hidden],.trang[hidden]{display:none!important}
+.trang{min-height:58px;display:flex;align-items:center;justify-content:center;gap:18px;flex:none;font-weight:800;font-size:22px}.trang button{width:72px;height:54px;border-radius:20px;background:#fff;box-shadow:0 4px 0 #33155f33;display:grid;place-items:center}.trang button:disabled{opacity:.4}.trang svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#pap{container-type:size}#pap .to,#pap canvas,#pap #tn{width:min(100cqw,100cqh);height:min(100cqw,100cqh);max-width:none;max-height:none}
+/* máy tính bảng */
+@media (min-width:740px) and (min-height:560px){
+body{font-size:21px}
+.bar{gap:12px}.bar h1{font-size:36px}.ic{width:60px;height:60px}.ic svg:not(.sp){width:32px;height:32px}.coin{height:60px;font-size:30px;border-radius:30px;padding:0 18px 0 8px}.coin i{width:44px;height:44px}
+.big{font-size:25px;min-height:68px}.say{font-size:24px}
+#home #dock{gap:11px;padding-top:16px}#home #dock .big{font-size:clamp(16px,2.1vw,22px);padding:9px 2px 12px}#home #dock i{width:clamp(56px,8vw,80px);height:clamp(56px,8vw,80px)}#home #goC{font-size:clamp(24px,3.2vw,34px)!important}
+#math .ask>i{width:124px;height:124px}#math .bub{font-size:29px;padding:16px 24px;min-height:96px;border-radius:28px}#math #eq{font-size:76px}#math #act{min-height:140px;gap:18px}#math .num{font-size:64px!important;min-height:120px;max-width:260px!important}#math .src{max-width:440px;font-size:23px;padding:12px 24px}#math .src i{width:112px;height:112px}#math .src b{font-size:44px}#math #act>.big{max-width:260px;font-size:30px;min-height:96px}#ghost{width:120px;height:120px}
+#read #lib{overflow:hidden;gap:18px}#read #lib h2{font-size:46px}#read #lib button{padding:20px 26px;gap:22px;font-size:21px;border-radius:32px}#read #lib i{width:min(118px,14vh);height:min(118px,14vh)}#read #lib b{font-size:33px}
+#read #tt{font-size:25px}#read #pic i{width:min(150px,15vh);height:min(150px,15vh)}#read #wd{font-size:62px}#read #wd.long{font-size:52px}#read #wd .all{font-size:clamp(20px,3.1vh,30px);overflow:hidden}#read #msg{font-size:25px;min-height:1.4em}#read #opts button{font-size:32px;min-height:84px}#read #opts.grid button{min-height:150px}#read #opts i{width:130px;height:130px}#read #mic{width:124px;height:124px}#read #model{width:78px;height:78px}
+#claw #cab{max-width:760px;padding:14px 20px 18px}#claw #cab h2{font-size:32px}#claw #cab h2 b{font-size:23px;padding:2px 18px}#claw #cm{font-size:24px;min-height:1.4em}#claw #pct{font-size:22px}#claw #ctl .big{min-width:110px;min-height:92px}#claw #drop{max-width:340px;font-size:36px}#claw #cl{width:116px;margin-left:-58px}#claw #cl>i{width:116px;height:86px}#claw #held{width:116px;height:116px;margin-top:-34px}#claw .prize{width:min(17%,128px)}#claw #hole{font-size:20px;width:17%}
+#alb #an{font-size:21px}#ov p{font-size:23px}#canh{font-size:19px!important;top:86px!important}
+.ask{font-size:34px;border-radius:34px;gap:16px}.ask .pic{width:min(52vw,38vh,400px)}.ask .hear{width:140px;height:140px}.ask .hear svg{width:76px;height:76px}.ops{gap:16px}.ops button{min-height:104px;font-size:36px;border-radius:28px}.ops i{width:min(17vw,15vh,150px,100%)}.pg{height:20px}
+.seq{gap:12px}.seq i{width:min(10.5vw,100px);height:min(10.5vw,100px)}.seq i,.seq .q{font-size:50px!important}
+.vi{font-size:29px}.row{gap:20px}.til{gap:12px}.til button,.til span{min-width:70px;height:78px;font-size:44px}.ops .num{font-size:64px}
+.tb{gap:12px}.tb .big{font-size:22px;min-height:60px}#cu .big{font-size:20px;padding:6px 16px}#cu .ic{width:56px;height:56px}.mau{grid-template-columns:repeat(16,minmax(0,46px))}
+.chu{flex-wrap:wrap;overflow:visible;justify-content:center}.chu button{min-width:48px;height:48px}.pal button{min-width:92px;height:82px;font-size:38px}#tn button{font-size:min(2.6vw,24px)}
+#mem{gap:14px}#mem button{font-size:60px;border-radius:26px}#mem i{width:min(17vw,15vh);height:min(17vw,15vh)}}
+/* máy tính bảng nằm ngang: giấy vẽ bên trái, màu và nút bên phải */
+@media (min-width:900px) and (min-height:560px) and (orientation:landscape){
+#view:has(>#pap){display:grid;grid-template-columns:minmax(0,1fr) 316px;grid-auto-rows:auto;gap:16px 24px;align-content:center}
+#view:has(>#pap)>*{grid-column:2}#view:has(>#pap)>#pap{grid-column:1;grid-row:1/12;height:100%;align-self:stretch}
+#view:has(>#pap){grid-template-rows:repeat(10,auto) 1fr;align-content:stretch}
+.mau{grid-template-columns:repeat(4,58px);gap:12px}.chu{gap:7px}.chu button{min-width:44px;height:44px;padding:0 8px}
+#read #sess:has(#opts:not([hidden]):not(.grid)) #opts{grid-template-columns:repeat(3,1fr)}
+#read #pic i{width:12vh;height:12vh}#math .ask>i{width:104px;height:104px}}
+/* Safari nằm ngang: màn hình thấp hơn vì có thanh địa chỉ */
+@media (min-width:900px) and (min-height:560px) and (max-height:790px) and (orientation:landscape){
+#view:has(>#pap){gap:9px 22px}.mau{grid-template-columns:repeat(8,34px);gap:6px}.mau button{border-width:2px}.tb{gap:9px}.tb .big{min-height:52px;font-size:20px}.tb .ic{width:52px;height:52px}.say{font-size:21px}
+.ask .pic{width:min(52vw,33vh,400px)}.ops button{min-height:78px;font-size:32px}.ask{font-size:30px;padding:8px;gap:8px}#math #eq{font-size:62px}#math .num{min-height:96px;font-size:54px!important}#math #act{min-height:112px}}

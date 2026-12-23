@@ -6,3 +6,5 @@
 - `kham-pha.html`: quy luật, dãy số, đồng hồ, điền chữ, lật thẻ, đúng hay sai
 
 `art.js` là bộ hình vẽ, `chung.js` và `chung.css` là phần dùng chung. Số sao, tranh và đồ chơi lưu trên máy đang chơi.
+
+`khung.js`, `khung.css` xếp giao diện vừa màn hình (ưu tiên iPad 10.5 inch). `sw.js` và `manifest.json` để cài ra màn hình chính và mở khi mất mạng.

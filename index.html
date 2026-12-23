@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Góc vui học của Tuệ An</title>
-<meta name="robots" content="noindex">
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#cdb5ff">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Tuệ An">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@500;700;800&display=swap">
+<title>Góc vui học của Tuệ An</title>
+
 <style>
 :root{color-scheme:light;--tim:#8b4fe0;--tim2:#5b2aa8;--xanh:#1f8df0;--xanh2:#0b5cae;--ink:#33155f;--vang:#ffcf3f}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -186,11 +186,11 @@ main{position:relative;height:100%;overflow:hidden}
 #shelf>*{background:#fff;border-radius:20px;padding:8px 4px;text-align:center;font-weight:700;font-size:15px;line-height:1.15;box-shadow:0 4px 0 #5b2aa855}
 #shelf>div{background:#ffffff73;box-shadow:none}#shelf i{display:block;width:72px;height:72px;margin:0 auto 4px}#shelf .dark{filter:brightness(0);opacity:.28}#shelf small{display:block;font-size:13px;font-weight:500}
 </style>
-<section class="view" id="alb" hidden><div class="bar"><button class="ic hm" aria-label="Về phòng"></button><h1>Tủ đồ chơi</h1><div class="coin"><i data-sp="star"></i><span class="cn">0</span></div></div><p id="an"></p><div id="shelf"></div><button class="big w" id="ch" style="min-height:48px;font-size:17px;flex:none">Bố mẹ: chuyển đồ chơi sang máy khác</button></section>
+<section class="view" id="alb" hidden><div class="bar"><button class="ic hm" aria-label="Về phòng"></button><h1>Tủ đồ chơi</h1><div class="coin"><i data-sp="star"></i><span class="cn">0</span></div></div><p id="an"></p><div id="shelf"></div><button class="big w" id="ch" style="min-height:48px;font-size:17px;flex:none">Bố mẹ: chuyển đồ chơi giữa các máy</button></section>
 <div id="ov" hidden></div>
 </main>
 
-<script src="art.js"></script>
+<link rel="stylesheet" href="khung.css"><script src="khung.js"></script><script src="art.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),$$=q=>[...document.querySelectorAll(q)],rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)],mix=a=>[...a].map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
@@ -225,7 +225,7 @@ const coins=()=>$$('.cn').forEach(e=>e.textContent=S.coins);
 let fresh=null;
 function room(){
   document.querySelector('#home .bg').setAttribute('preserveAspectRatio','xMidYMid '+(innerWidth/(innerHeight-$('dock').offsetHeight)>.5?'meet':'slice'));
-  document.documentElement.style.setProperty('--dk',$('dock').offsetHeight+'px');const base=Math.min(innerWidth*.23,(innerHeight-$('dock').offsetHeight)*.23,140);
+  document.documentElement.style.setProperty('--dk',$('dock').offsetHeight+'px');const base=Math.min(innerWidth*.23,(innerHeight-$('dock').offsetHeight)*.25,180);
   $('room').innerHTML=S.room.map((o,i)=>`<button class="toy ${fresh===i?'new':''}" data-i="${i}" aria-label="${T[o.t][0]}" style="left:${o.x}%;top:${o.y}%;z-index:${Math.round(o.y/2)};--s:${base*(.72+o.y/200)}px">${sp(o.t)}</button>`).join('');fresh=null;
   $('goC').classList.toggle('hot',S.coins>=COST||S.tk>0);coins();
 }
@@ -268,7 +268,7 @@ function drawQ(pp=-1){
    `<button class="src" id="sup"><i>${sp(q.toy)}</i><span>Chạm hoặc kéo vào hộp${q.ty!=='miss'?`<b>${q.mv}</b>`:''}</span></button>`+(q.ty==='miss'?`<button class="big x" id="send">Đủ rồi!</button>`:'');
   fit();coins();
 }
-function fit(){const t=$('tray'),w=t.clientWidth-24,h=t.clientHeight-24;if(w<50||h<30)return;let s=0,k=5;for(const c of[5,10]){const z=Math.min((w+5)/c-5,(h+5)/Math.ceil(20/c)-5);if(z>s){s=z;k=c}}t.style.setProperty('--s',Math.floor(Math.min(s,96))+'px');t.style.gridTemplateColumns=`repeat(${k},var(--s))`}
+function fit(){const t=$('tray'),w=t.clientWidth-24,h=t.clientHeight-24;if(w<50||h<30)return;let s=0,k=5;for(const c of[5,10]){const z=Math.min((w+5)/c-5,(h+5)/Math.ceil(20/c)-5);if(z>s){s=z;k=c}}t.style.setProperty('--s',Math.floor(Math.min(s,innerWidth>740?134:96))+'px');t.style.gridTemplateColumns=`repeat(${k},var(--s))`}
 const ro=new ResizeObserver(fit);ro.observe($('tray'));
 function put(){const q=S.q;if(q.ph!=='move'||q.st===2)return;const i=q.cells.indexOf(0);if(i<0)return;q.cells[i]=2;q.mv++;q.msg='';tone([380+q.mv*30],.1);drawQ(i);
   if(q.ty!=='miss'){say(String(q.mv));if(q.mv===q.b){if(q.ty==='two'){q.ph='wait';$('act').innerHTML='';later(()=>{q.ph='move';q.st=2;q.mv=0;q.msg='';drawQ();say(q.msg)},900)}else ask()}}}
@@ -455,7 +455,7 @@ $('drop').onclick=grab;
 /* ===== Tủ đồ chơi ===== */
 const ROOM=22;
 function album(){coins();const n=PZ.filter(t=>S.own[t]).length;$('an').textContent=`Tuệ An đã có ${n}/${PZ.length} món. Chạm vào món đồ để bày ra phòng hoặc cất đi.`;
-  $('shelf').innerHTML=PZ.map(t=>S.own[t]?`<button data-t="${t}" aria-pressed="${S.room.some(o=>o.t===t)}"><i>${sp(t)}</i>${T[t][0]}${S.own[t]>1?' × '+S.own[t]:''}<small>${S.room.some(o=>o.t===t)?'Trong phòng':'Trong tủ'}</small></button>`:`<div><i class="dark">${sp(t)}</i>?${RARE.includes(t)?'<small>Đồ chơi hiếm</small>':'<small>Chưa có</small>'}</div>`).join('')}
+  $('shelf').innerHTML=PZ.map(t=>S.own[t]?`<button data-t="${t}" aria-pressed="${S.room.some(o=>o.t===t)}"><i>${sp(t)}</i>${T[t][0]}${S.own[t]>1?' × '+S.own[t]:''}<small>${S.room.some(o=>o.t===t)?'Trong phòng':'Trong tủ'}</small></button>`:`<div><i class="dark">${sp(t)}</i>?${RARE.includes(t)?'<small>Đồ chơi hiếm</small>':'<small>Chưa có</small>'}</div>`).join('');xep($('shelf'))}
 $('shelf').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t,i=S.room.findIndex(o=>o.t===t);if(i>=0)S.room.splice(i,1);else if(S.room.length<ROOM)S.room.push({t,x:rnd(12,88),y:rnd(66,96)});else{$('an').textContent='Phòng đầy rồi, con cất bớt một món đi nhé!';return}tone(T[t][3]);save();album()};
 
 /* ===== Chuyển màn ===== */
@@ -465,7 +465,7 @@ function show(v,keep){clear();run++;busy=false;len=26;th=tv=0;stop();hush();S.vi
   if(v==='home')room();
   if(v==='math')keep&&S.q&&S.q.ph!=='done'?(S.q.ph==='wait'&&(S.q.ty==='two'&&S.q.st===1?(S.q.ph='move',S.q.st=2,S.q.mv=0):S.q.ph='ans',S.q.msg=''),drawQ()):newQ();
   if(v==='read'){if(!keep)S.r=null;note='';drawR()}
-  if(v==='alb')album();
+  if(v==='alb'){$('shelf')._p=0;album()}
   if(v==='claw'){S.pz?.length?drawC():newClaw();if(!raf)raf=requestAnimationFrame(loop)}}
 $$('.hm').forEach(b=>{b.innerHTML=ICO.hm;b.onclick=()=>show('home')});$('model').innerHTML=spk(true);
 $$('.snd').forEach(b=>b.onclick=()=>{S.sound=!S.sound;if(!S.sound)hush();save();snd()});
@@ -481,14 +481,23 @@ const so=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v)||0));
 function mo(m){const d=JSON.parse(atob(m.replace(/-/g,'+').replace(/_/g,'/'))),o={};for(const t of PZ){const n=so(d.o?.[t],999);if(n)o[t]=n}
   const p=(Array.isArray(d.r)?d.r:[]).filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&Object.hasOwn(T,x[0])).slice(0,ROOM).map(x=>({t:x[0],x:Math.max(6,so(x[1],94)),y:Math.max(26,so(x[2],98))})),q={};
   for(const k in LIB)q[k]=(Array.isArray(d.d?.[k])?d.d[k]:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<LIB[k].length);return{c:so(d.c,99999),k:so(d.k,99),o,p,q}}
-$('ch').onclick=()=>{const u=location.origin+location.pathname+'#nhan='+goi();over(`<h2>Chuyển sang máy khác</h2><p>Bố mẹ gửi link này sang máy kia rồi mở ra. Sao và đồ chơi của Tuệ An sẽ sang theo.</p><textarea readonly id="lk" aria-label="Link chuyển máy"></textarea><p id="lm" aria-live="polite"></p><div class="row"><button class="big v" id="o1">Chép link</button><button class="big x" id="o2">Đóng</button></div>`);$('lk').value=u;
-  $('o1').onclick=()=>{const xong=()=>{$('lm').textContent='Đã chép link!'};navigator.clipboard?.writeText(u).then(xong).catch(()=>{$('lk').select();$('lm').textContent='Bố mẹ giữ vào ô trên để chép link nhé.'})};$('o2').onclick=()=>{$('ov').hidden=true}};
-function nhan(){const m=location.hash.match(/^#nhan=([\w-]+)$/);if(!m)return;history.replaceState(null,'',location.pathname);let d;try{d=mo(m[1])}catch{return over('<h2>Link này bị thiếu, bố mẹ chép lại giúp con nhé!</h2><div class="row"><button class="big x" id="o2">Đóng</button></div>'),$('o2').onclick=()=>{$('ov').hidden=true}}
+const MA=/#nhan=([\w-]+)/;
+function chuyen(){const u=location.origin+location.pathname+'#nhan='+goi();over(`<h2>Chuyển đồ chơi</h2><p>Máy đang có đồ chơi: bấm Chép link.<br>Máy mới: bấm Dán link.</p><textarea id="lk" aria-label="Link chuyển đồ chơi" placeholder="Hoặc giữ vào đây rồi dán link"></textarea><p id="lm" aria-live="polite"></p><div class="row"><button class="big v" id="o1">Chép link</button><button class="big t" id="o3">Dán link</button><button class="big x" id="o2">Đóng</button></div>`);
+  const L=$('lk'),M=$('lm'),doc=t=>{const m=String(t).match(MA);m?nhanma(m[1]):M.textContent='Chưa thấy link chuyển đồ chơi. Bố mẹ chép lại link rồi dán nhé.'};
+  $('o1').onclick=()=>{L.value=u;const x=()=>{M.textContent='Đã chép link! Sang máy hoặc ứng dụng kia rồi bấm Dán link.'};navigator.clipboard?.writeText(u).then(x).catch(()=>{L.select();M.textContent='Bố mẹ giữ vào ô trên để chép link nhé.'})};
+  $('o3').onclick=()=>{navigator.clipboard?.readText?navigator.clipboard.readText().then(doc).catch(()=>{L.value='';L.focus();M.textContent='Bố mẹ giữ vào ô trên rồi chọn Dán nhé.'}):L.focus()};
+  L.oninput=()=>{if(MA.test(L.value)&&L.value!==u)doc(L.value)};$('o2').onclick=()=>{$('ov').hidden=true}}
+$('ch').onclick=chuyen;
+function nhan(){const m=location.hash.match(MA);if(!m)return;history.replaceState(null,'',location.pathname);nhanma(m[1])}
+function nhanma(ma){let d;try{d=mo(ma)}catch{return over('<h2>Link này bị thiếu, bố mẹ chép lại giúp con nhé!</h2><div class="row"><button class="big x" id="o2">Đóng</button></div>'),$('o2').onclick=()=>{$('ov').hidden=true}}
   over(`<i>${sp('chest')}</i><h2>Đồ chơi của Tuệ An đến rồi!</h2><p>${Object.keys(d.o).length} món đồ chơi và ${d.c} sao. Đồ đang có trên máy này vẫn giữ nguyên.</p><div class="row"><button class="big v" id="o1">Nhận đồ chơi</button><button class="big x" id="o2">Để sau</button></div>`);
   $('o2').onclick=()=>{$('ov').hidden=true};$('o1').onclick=()=>{S.coins=Math.max(S.coins,d.c);S.tk=Math.max(S.tk,d.k);for(const t in d.o)S.own[t]=Math.max(S.own[t]||0,d.o[t]);for(const p of d.p)if(S.room.length<ROOM&&!S.room.some(o=>o.t===p.t))S.room.push(p);for(const k in d.q)S.rd[k]=[...new Set([...(S.rd[k]||[]),...d.q[k]])];save();tone(WIN);confetti(50);show('home')}}
 addEventListener('hashchange',nhan);
 function canh(){let ok=true;try{localStorage.setItem('thu','1');ok=localStorage.getItem('thu')==='1';localStorage.removeItem('thu')}catch{ok=false}
-  const t=!ok?'Trình duyệt này không lưu được đồ chơi. Bố mẹ tắt chế độ ẩn danh rồi mở lại nhé.':/Zalo|FBAN|FBAV|Messenger|Instagram/i.test(navigator.userAgent)?'Bố mẹ mở trang này bằng Chrome hoặc Safari để đồ chơi của con không bị mất nhé.':'';$('canh').textContent=t;$('canh').hidden=!t}
+  const iOS=/iPad|iPhone/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,moi=S.coins===0&&Object.keys(S.own).length<2,tat=localStorage_get('an-nhac')||'';
+  const [k,t]=!ok?['luu','Trình duyệt này không lưu được đồ chơi. Bố mẹ tắt chế độ ẩn danh rồi mở lại nhé.']:/Zalo|FBAN|FBAV|Messenger|Instagram/i.test(navigator.userAgent)?['zalo','Bố mẹ mở trang này bằng Safari hoặc Chrome để đồ chơi của con không bị mất nhé.']:laApp&&moi&&!tat.includes('app')?['app','Đồ chơi cũ đang ở Safari? Chạm vào đây để chuyển sang.']:iOS&&!laApp&&!tat.includes('cai')?['cai','Bố mẹ bấm nút Chia sẻ, chọn Thêm vào MH chính để cài. Chạm để ẩn.']:['',''];
+  $('canh').textContent=t;$('canh').hidden=!t;$('canh').onclick=()=>{if(k==='app'||k==='cai'){try{localStorage.setItem('an-nhac',tat+k)}catch{}$('canh').hidden=true;if(k==='app')chuyen()}}}
+const localStorage_get=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const start=d=>{try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}if(d&&d.view)Object.assign(S,d);
   if(!S.own){S.own={};for(const o of S.room)if(o.t!=='cat'&&o.t!=='dog')S.own[o.t]=(S.own[o.t]||0)+1;const seen=new Set();S.room=S.room.filter(o=>!seen.has(o.t)&&seen.add(o.t)).slice(0,ROOM)}
   S.rd??={};if(S.r&&S.r.v!==3)S.r=null;if(S.pz&&typeof S.pz[0]!=='object')S.pz=null;if(S.q&&S.q.v!==3)S.q=null;for(const o of S.room)if(o.t in T===false)o.t='ball';if(S.pz&&S.pz.length<spots.length)S.pz=null;if(location.hash==='#may-gap'){S.view='claw';history.replaceState(null,'','index.html')}save();canh();snd();show(S.view,true);nhan()};
