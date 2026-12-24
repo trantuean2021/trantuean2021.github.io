@@ -215,7 +215,7 @@ const voices=()=>{vi=syn?.getVoices().find(v=>/^vi/i.test(v.lang))||null};voices
 window.claude?.use?.('tts').then(t=>{tts=t}).catch(()=>{});
 const hush=()=>{try{syn?.cancel();tts?.stop()}catch{}};
 function say(t,force,rate=.88){if(!S.sound&&!force||listening)return;voices();hush();
-  if(vi)try{const u=new SpeechSynthesisUtterance(t);u.voice=vi;u.lang=vi.lang;u.rate=rate;u.pitch=1.15;syn.speak(u)}catch{}
+  if(vi)try{phat(t,vi,rate,1.15)}catch{}
   else tts?.speak(t,{language:'vi',rate:Math.max(.7,rate)}).catch(()=>{})}
 function tone(fs,d=.13,type='triangle'){if(!S.sound)return;try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume();fs.forEach((q,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*d;o.type=type;o.frequency.value=q;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+d*1.8);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*1.9)})}catch{}}
 const WIN=[523,659,784,1047];
@@ -285,8 +285,8 @@ function sau(min,fn){const b=performance.now();const k=()=>{const d=performance.
 function giai(a,b,tru){if(tru){const n=a-b,x=a-10;return a>10&&n<10&&x>0?`${a} bớt ${x} còn 10, bớt tiếp ${b-x} còn ${n}`:a>10&&n>=10?`${a-10} bớt ${b} còn ${n-10}, thêm chục là ${n}`:`${a} bớt ${b} còn ${n}`}const n=a+b;return a<10&&n>10?`${a} thêm ${10-a} là 10, thêm ${n-10} nữa là ${n}`:a>=10&&n<20&&a>10?`${a-10} cộng ${b} bằng ${n-10}, thêm chục là ${n}`:`${a} thêm ${b} là ${n}`}
 function hong(){const q=S.q;q.ph='done';q.open=true;NK.cau('toan',false);clear();const tru=q.ty==='sub'||q.ty==='cmp'&&q.op==='-',g=q.ty==='two'?`${giai(q.a,q.b)}. Rồi ${giai(q.a+q.b,q.c,1)}`:giai(q.a,q.b,tru)+(q.ty==='cmp'?`, ${q.n>q.m?'lớn hơn':q.n<q.m?'bé hơn':'bằng'} ${q.m}`:q.ty==='miss'?`. Cần thêm ${q.b}`:'');q.msg=`Câu này chưa được rồi. ${g}.`;if(q.ty==='miss')q.cells=q.cells.map((_,i)=>i<q.a?1:i<q.n?2:0);drawQ();$('act').innerHTML='<button class="big v" id="cx">Câu tiếp</button>';$('cx').onclick=()=>{hush();clear();newQ()};tone([330,262],.2,'sine');say(q.msg);sau(5200,newQ)}
 function oops(m){S.q.sai=(S.q.sai||0)+1;if(S.q.sai>=(S.q.ty==='miss'?3:2))return hong();clear();tone([260,220],.16,'sine');S.q.msg=m;$('mt').firstChild.textContent=m;say(m);later(recount,2600)}
-function win(){const q=S.q;NK.cau('toan',!q.sai);if(++toanDem%5===0)NK.bai('toan','Làm xong 5 phép tính');q.ph='done';q.open=true;const m=pick(['Đúng rồi!','Giỏi quá!','Tuyệt vời!','Tuệ An siêu quá!']),e=q.ty==='sub'||q.ty==='cmp'&&q.op==='-'?`${q.a} trừ ${q.b}`:`${q.a} cộng ${q.b}`,l=q.ty==='two'?`${e} trừ ${q.c} bằng ${q.n}`:q.ty==='cmp'?`${e} bằng ${q.n}, ${q.n>q.m?'lớn hơn':q.n<q.m?'bé hơn':'bằng'} ${q.m}`:`${e} bằng ${q.n}`;
-  clear();q.msg=`${m} ${l}.`;drawQ();$('act').innerHTML=`<div style="width:110px;height:110px" class="new">${sp('star')}</div>`;say(q.msg);earn(1,newQ)}
+function win(){const q=S.q;NK.cau('toan',!q.sai);if(++toanDem%5===0)NK.bai('toan','Làm xong 5 phép tính');q.ph='done';q.open=true;const m=HOTO,e=q.ty==='sub'||q.ty==='cmp'&&q.op==='-'?`${q.a} trừ ${q.b}`:`${q.a} cộng ${q.b}`,l=q.ty==='two'?`${e} trừ ${q.c} bằng ${q.n}`:q.ty==='cmp'?`${e} bằng ${q.n}, ${q.n>q.m?'lớn hơn':q.n<q.m?'bé hơn':'bằng'} ${q.m}`:`${e} bằng ${q.n}`;
+  clear();q.msg=`${m} ${l}.`;drawQ();$('act').innerHTML=`<div style="width:110px;height:110px" class="new">${sp('star')}</div>`;hoto();say(q.msg);earn(1,newQ)}
 function drag(e,k,hit,fn){ // chạm = làm luôn, kéo = thả đúng chỗ mới tính
   const sx=e.clientX,sy=e.clientY;let g=null;
   const mv=m=>{if(m.pointerId!==e.pointerId)return;if(!g&&Math.hypot(m.clientX-sx,m.clientY-sy)<9)return;if(!g){g=document.createElement('div');g.id='ghost';g.innerHTML=sp(k);document.body.append(g)}g.style.left=m.clientX+'px';g.style.top=m.clientY+'px'};
@@ -380,7 +380,7 @@ function finish(){
   over(`<i>${sp('star')}</i><h2>${n?`Thưởng ${n} sao!`:'Lần này chưa được sao'}</h2><p>${r.loi?`Có ${r.loi} câu chưa trả lời được, con đọc kỹ hơn nhé!`:'Đọc xong cả bài: 2 sao'}${perfect?'<br>Trả lời đúng ngay lần đầu: thêm 1 sao':''}${quick?'<br>Đọc nhanh và đúng: thêm 1 sao':''}</p><div class="row">${S.coins>=COST?'<button class="big v" id="o1">Đi gắp đồ chơi</button>':''}<button class="big x" id="o2">Đọc bài nữa</button></div>`);
   if($('o1'))$('o1').onclick=()=>show('claw');$('o2').onclick=()=>show('read')}
 const need=()=>cur().x.split(' ').length;
-function passed(){const r=S.r,ms=Date.now()-t0;r.heard++;if(ms<1500+need()*700)r.fast++;r.hit=[...Array(need()).keys()];stop();note=pick(['Đúng rồi!','Đọc hay quá!','Giỏi lắm!','Chuẩn luôn!']);tone([523,784]);drawR();$('mic').hidden=true;later(step,1100)}
+function passed(){const r=S.r,ms=Date.now()-t0;r.heard++;if(ms<1500+need()*700)r.fast++;r.hit=[...Array(need()).keys()];stop();note=HOTO;tone([523,784]);hoto('Con đọc hay quá!');say(HOTO);drawR();$('mic').hidden=true;sau(1700,step)}
 function stop(){listening=false;clearTimeout(quiet);const x=rec;rec=null;try{x?.abort()}catch{}}
 function listen(){
   if(listening){try{rec.stop()}catch{}return}
@@ -407,7 +407,7 @@ $('rb').onclick=()=>S.r?(clear(),hush(),menu()):show('home');
 $('lib').onclick=e=>{const b=e.target.closest('[data-k]');if(b){newR(b.dataset.k)}};
 $('opts').onclick=e=>{const b=e.target.closest('button'),r=S.r;if(!b||!r||r.lock)return;const s=cur();b.blur();
   const no=m=>{r.wrong++;r.sc=(r.sc||0)+1;if(r.sc>=(s.t==='q'?2:3)){r.loi=(r.loi||0)+1;r.sc=0;NK.cau('viet',false);$('opts').style.pointerEvents='none';tone([330,262],.2,'sine');const d=s.t==='q'?`Đáp án đúng là: ${s.ok}.`:`Con phải chạm: ${s.seq.map(i=>T[s.g[i]][1]).join(', rồi ')}.`;note='';$('msg').textContent=`Câu này chưa được rồi. ${d}`;[...$('opts').children].forEach((x,i)=>{x.style.opacity=(s.t==='q'?x.dataset.o===s.ok:s.seq.includes(i))?1:.3});say($('msg').textContent);return sau(3600,()=>{$('opts').style.pointerEvents='';step()})}note=m;tone([260,220],.16,'sine');$('msg').textContent=m;b.classList.remove('no');void b.offsetWidth;b.classList.add('no')};
-  const yes=()=>{NK.cau('viet',!r.sc);r.sc=0;tone(WIN);$('msg').textContent=pick(['Đúng rồi!','Chính xác!','Giỏi quá!']);r.i0=r.i;$('opts').style.pointerEvents='none';later(()=>{$('opts').style.pointerEvents='';step()},1000)};
+  const yes=()=>{NK.cau('viet',!r.sc);r.sc=0;tone(WIN);$('msg').textContent=HOTO;hoto();say(HOTO);r.i0=r.i;$('opts').style.pointerEvents='none';sau(1700,()=>{$('opts').style.pointerEvents='';step()})};
   if(s.t==='q'){b.dataset.o===s.ok?yes():no(s.rid?'Chưa đúng. Con đọc lại câu đố xem nào!':'Chưa đúng. Con xem lại bài nhé!');return}
   if(+b.dataset.g===s.seq[r.p]){r.p++;b.classList.remove('jump');void b.offsetWidth;b.classList.add('jump');tone([523+r.p*120]);if(r.p===s.seq.length)yes()}else{r.p=0;no('Chưa đúng rồi. Con đọc lại từ đầu nhé!')}};
 

@@ -39,3 +39,10 @@ body{font-size:21px}
 @media (min-width:900px) and (min-height:560px) and (max-height:790px) and (orientation:landscape){
 #view:has(>#pap){gap:9px 22px}.mau{grid-template-columns:repeat(8,34px);gap:6px}.mau button{border-width:2px}.tb{gap:9px}.tb .big{min-height:52px;font-size:20px}.tb .ic{width:52px;height:52px}.say{font-size:21px}
 .ask .pic{width:min(52vw,33vh,400px)}.ops button{min-height:78px;font-size:32px}.ask{font-size:30px;padding:8px;gap:8px}#math #eq{font-size:62px}#math .num{min-height:96px;font-size:54px!important}#math #act{min-height:112px}}
+/* hô to khi con làm đúng */
+#ho{position:fixed;inset:0;z-index:85;pointer-events:none;display:grid;place-items:center;overflow:hidden;background:#2a1260a6;animation:hoNen 1.7s both}
+#ho .tiaho{position:absolute;left:50%;top:50%;margin:-85vmax 0 0 -85vmax;width:170vmax;height:170vmax;background:repeating-conic-gradient(#ffcf3f55 0 12deg,#0000 12deg 24deg);-webkit-mask:radial-gradient(#000,#0000 62%);mask:radial-gradient(#000,#0000 62%);animation:hoQuay 9s linear infinite}
+#ho div{text-align:center;position:relative;animation:hoBat .55s cubic-bezier(.2,1.7,.4,1) both}
+#ho b{display:block;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:min(17vw,30vh,190px);line-height:1.12;white-space:nowrap;color:#ffdc3f;-webkit-text-stroke:min(2.4vw,22px) #5b2aa8;paint-order:stroke fill;text-shadow:0 .06em 0 #33155f}
+#ho p{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:min(7.5vw,13vh,76px);line-height:1.15;color:#fff;-webkit-text-stroke:min(1.2vw,10px) #33155f;paint-order:stroke fill}
+@keyframes hoNen{0%{opacity:0}8%,82%{opacity:1}100%{opacity:0}}@keyframes hoBat{0%{transform:scale(.2) rotate(-8deg)}100%{transform:none}}@keyframes hoQuay{to{transform:rotate(360deg)}}

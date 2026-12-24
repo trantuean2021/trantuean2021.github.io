@@ -4,7 +4,7 @@ const kho={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{retu
 const TEN='Tuệ An';
 const syn=window.speechSynthesis,giong=l=>{const v=syn?.getVoices().filter(v=>v.lang.toLowerCase().startsWith(l))||[];return l==='en'?v.find(x=>/en[-_]us/i.test(x.lang))||v[0]:v[0]};
 syn?.getVoices();
-function say(t,l='vi',rate=.88){const v=giong(l);if(!syn||!v)return false;try{syn.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=rate;u.pitch=1.1;syn.speak(u);return true}catch{return false}}
+function say(t,l='vi',rate=.88){const v=giong(l);if(!syn||!v)return false;try{syn.cancel();phat(t,v,rate,1.1);return true}catch{return false}}
 let ac;function tone(fs,d=.13){try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume();fs.forEach((q,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*d;o.type='triangle';o.frequency.value=q;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d*1.8);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*1.9)})}catch{}}
 const WIN=[523,659,784,1047];
 function confetti(n=40){for(let i=0;i<n;i++){const e=document.createElement('div');e.className='cf';e.style.cssText=`left:${rnd(0,98)}%;background:${pick(['#a56cf5','#45a7ff','#ffcf3f','#ff86ab','#fff'])};animation-delay:${Math.random()*.8}s`;document.body.append(e);setTimeout(()=>e.remove(),4200)}}
@@ -30,9 +30,9 @@ function quiz(n,make,stars,done,kq){let i=0,wrong=0,hong=0;const V=$('view');
     later(talk,250);V.querySelectorAll('.hear').forEach(b=>b.onclick=talk);
     const tiep=()=>{tm.forEach(clearTimeout);tm=[];syn?.cancel();i++;if(i<n)return one();const st=saocon(stars,hong,n)+(wrong?0:1),g=kq?kq(wrong):'';thuong(st,done,[wrong?hong?`Có ${hong} câu chưa làm được.`:'':'Đúng hết ngay lần đầu, thêm 1 sao!',g].filter(Boolean).join('<br>'))};
     const xong=dung=>{lock=true;tm.forEach(clearTimeout);tm=[];NK.cau(window.MONHOC?.(),dung&&!sc);const o=V.querySelector('.ops'),h=o.offsetHeight,O=o.children[q.ok],r=V.querySelector('.ask .q');if(q.full)V.querySelector('.ask').innerHTML=q.full;else if(r){r.innerHTML=(O.querySelector('i')||O).innerHTML;r.classList.add('ra')}
-      const loi=q.vi||q.tip||'',m=dung?pick(['Đúng rồi!','Giỏi quá!','Tuyệt vời!','Chính xác!']):'Câu này chưa được rồi. Mình cùng xem nhé!';dung?tone(WIN,.09):tone([330,262],.2);V.querySelector('.say').textContent=m;
+      const loi=q.vi||q.tip||'',m=dung?HOTO:'Câu này chưa được rồi. Mình cùng xem nhé!';dung?(tone(WIN,.09),hoto()):tone([330,262],.2);V.querySelector('.say').textContent=dung?'':m;
       o.outerHTML=`<div class="giai ${dung?'':'hong'}" style="min-height:${h}px"><div class="dap">${q.o[q.ok]}</div><p>${loi||'Đáp án đúng đây nhé!'}</p><button class="big v">${i<n-1?'Câu tiếp':'Xem kết quả'}</button></div>`;V.querySelector('.giai button').onclick=tiep;
-      const noi=`${dung?'Đúng rồi!':'Câu này chưa được rồi.'} ${loi.replace(/<[^>]+>/g,' ').replace(/−/g,' trừ ').replace(/\+/g,' cộng ').replace(/=/g,' bằng ')}`;if(q.after&&q.after[1]==='en')docxong(q.after[0],()=>docxong(q.v||'',tiep),'en');else docxong(noi,tiep)};
+      const noi=`${dung?HOTO:'Câu này chưa được rồi.'} ${loi.replace(/<[^>]+>/g,' ').replace(/−/g,' trừ ').replace(/\+/g,' cộng ').replace(/=/g,' bằng ')}`;if(q.after&&q.after[1]==='en'){const en=()=>docxong(q.after[0],()=>docxong(q.v||'',tiep),'en');dung?docxong(HOTO,en):en()}else docxong(noi,tiep)};
     V.querySelector('.ops').onclick=e=>{const b=e.target.closest('button');if(!b||lock)return;b.blur();
       if(+b.dataset.j===q.ok)return xong(true);wrong++;sc++;if(sc>=luotsai(q.o.length)){hong++;return xong(false)}
       lock=true;later(()=>{lock=false},700);tone([260,220],.16);V.querySelector('.say').textContent=`${q.no||'Chưa đúng, con nghĩ kỹ rồi chọn lại nhé!'} Còn ${luotsai(q.o.length)-sc} lần thử.`;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');if(q.say&&q.say[1]==='en')later(talk,600)}};
