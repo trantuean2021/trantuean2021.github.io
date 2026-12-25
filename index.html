@@ -192,7 +192,7 @@ main{position:relative;height:100%;overflow:hidden}
 <div id="ov" hidden></div>
 </main>
 
-<script src="nhatky.js"></script><link rel="stylesheet" href="khung.css"><script src="khung.js"></script><script src="art.js"></script><script src="do.js"></script>
+<script src="nhatky.js"></script><link rel="stylesheet" href="khung.css"><script src="khung.js"></script><script src="art.js"></script><script src="do.js"></script><script src="bai.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),$$=q=>[...document.querySelectorAll(q)],rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)],mix=a=>[...a].map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
@@ -243,10 +243,10 @@ $('room').onkeydown=e=>{const el=e.target.closest('.toy');if(el&&(e.key==='Enter
 /* ===== Đóng hộp: cộng, trừ, tìm số còn thiếu trong phạm vi 20 ===== */
 function newQ(){
   const ty=pick(['add','sub','miss','two','cmp'].filter(x=>x!==S.q?.ty)),toy=pick(SHOP.filter(x=>x!==S.q?.toy)),who=pick(['cat','dog','bear','bunny','duck','panda','penguin','pig'].filter(x=>x!==toy&&x!==S.q?.who));
-  const top=rnd(12,20);let a,b,c=0,n,op='+',m=0;
+  let top,a,b,c,n,op,m,lan=0,ma;do{top=rnd(12,20);c=0;op='+';m=0;
   if(ty==='sub'){a=top;b=rnd(3,9);n=a-b}else if(ty==='two'){b=rnd(2,6);a=top-b;c=rnd(2,7);n=top-c}
   else if(ty==='cmp'){op=pick(['+','-']);if(op==='+'){b=rnd(3,9);a=top-b;n=top}else{a=top;b=rnd(3,9);n=a-b}m=Math.max(1,Math.min(20,n+pick([-2,-1,0,0,1,2])))}
-  else{b=rnd(3,8);a=top-b;n=top}
+  else{b=rnd(3,8);a=top-b;n=top}ma=`toan${ty}${a}${op}${b}.${c}.${m}`}while(DACU.co(ma)&&lan++<40);DACU.them(ma);
   const s=new Set([n]);while(s.size<3){const v=n+pick([-3,-2,-1,1,2,3]);if(v>0&&v<=20)s.add(v)}
   S.q={v:3,ty,toy,who,a,b,c,m,op,n,st:ty==='sub'?2:1,mv:0,ph:ty==='cmp'?'ans':'move',open:false,cells:Array.from({length:20},(_,i)=>i<a?1:0),opts:ty==='cmp'?['>','=','<']:[...s].sort((x,y)=>x-y),msg:''};
   drawQ();say(S.q.msg);
@@ -336,7 +336,8 @@ tho:[
 ['Bát cơm của bé',['bowl'],['Hạt gạo trắng ngần','Nằm trong bát nhỏ','Bố cày, mẹ cấy','Nắng mưa vất vả','Bé ăn thật ngoan','Không rơi một hạt','Bụng no, má hồng','Bé cười, bé hát'],[['Hạt gạo màu gì?','Màu trắng','Màu vàng','Màu đen'],['Bé ăn cơm thế nào?','Không rơi một hạt','Rơi đầy ra bàn','Chỉ ăn một nửa']]],
 ['Chó Đốm gác nhà',['dog','house'],['Chó Đốm gác nhà','Tai nghe rất thính','Có tiếng dép quen','Vẫy đuôi tít mù','A, bé về rồi','Đốm chạy ra đón','Hít hít bàn tay','Thơm mùi bánh rán'],[['Đốm làm việc gì?','Gác nhà','Bắt cá','Trông em'],['Bàn tay bé có mùi gì?','Bánh rán','Kẹo dừa','Hoa hồng']]]],
 do:[['Con gì kêu meo meo, thích bắt chuột và leo trèo?','Con mèo','Con chó','Con vịt'],['Con gì canh giữ nhà, thấy người lạ thì sủa gâu gâu?','Con chó','Con mèo','Con cá'],['Con gì có cái vòi dài và đôi tai to như cái quạt?','Con voi','Con thỏ','Con ếch'],['Con gì tai dài, đuôi ngắn, rất thích ăn cà rốt?','Con thỏ','Con rùa','Con gấu'],['Con gì cõng ngôi nhà trên lưng và đi rất chậm?','Con rùa','Con ngựa','Con chim'],['Con gì ngồi trên lá sen, kêu ộp ộp?','Con ếch','Con vịt','Con cá'],['Cái gì chạy trên đường ray, có nhiều toa và kêu tu tu?','Tàu hỏa','Ô tô','Máy bay'],['Cái gì có cánh mà không phải là chim, chở người bay trên trời?','Máy bay','Tàu thủy','Xe đạp'],['Cái gì càng thổi càng to, buông tay ra thì bay mất?','Bóng bay','Cái trống','Viên bi'],['Cái gì dùng để gắp thức ăn, có hai chiếc giống hệt nhau?','Đôi đũa','Cái thìa','Cái bát'],['Cái gì che cho em khi trời mưa và khi trời nắng?','Cái ô','Đôi dép','Cái cặp'],['Quả gì vỏ xanh, ruột đỏ, nhiều hạt đen, ăn rất mát?','Dưa hấu','Quả chuối','Quả cam'],['Quả gì cong cong, chín thì màu vàng, khỉ rất thích ăn?','Quả chuối','Quả táo','Quả bưởi'],['Cái gì có bốn chân mà không biết đi, để em ngồi học?','Cái ghế','Cái đèn','Con mèo'],['Cái gì ban ngày không thấy, ban đêm lấp lánh đầy trời?','Ngôi sao','Mặt trời','Cầu vồng'],['Cái gì có bảy màu, hiện ra sau cơn mưa?','Cầu vồng','Đám mây','Ngôi sao'],['Con gì sống ở nơi băng tuyết, đi lạch bạch và bơi rất giỏi?','Chim cánh cụt','Gấu trúc','Con gà'],['Con gì lông đen trắng, mập mạp, suốt ngày ăn lá tre?','Gấu trúc','Chim cánh cụt','Con thỏ'],['Cái gì mặt tròn, có kim dài kim ngắn, chỉ giờ cho cả nhà?','Đồng hồ','Cái gương','Cái đĩa'],['Xe gì màu đỏ, chạy rất nhanh đến dập tắt đám cháy?','Xe cứu hỏa','Xe đạp','Xe máy xúc']]};
-const KIND={cau:['Câu ngắn','5 câu, 2 câu hỏi','bear'],truyen:['Truyện','7 đến 8 câu, 3 câu hỏi','book'],tho:['Bài thơ','8 dòng, 2 câu hỏi','butterfly'],do:['Câu đố','5 câu đố vui','wand'],lam:['Đọc và làm theo','5 việc cần làm','blocks']};
+LIB.tho.push(...THOMOI);LIB.do.push(...DOMOI);
+const KIND={cau:['Câu ngắn','Mỗi lần một bài mới','bear'],truyen:['Truyện','Mỗi lần một truyện mới','book'],tho:['Bài thơ','8 dòng, 2 câu hỏi','butterfly'],do:['Câu đố','3 câu đố vui, 2 câu suy luận','wand'],lam:['Đọc và làm theo','5 việc cần làm','blocks']};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let mic=false,rec=null,listening=false,t0=0,quiet=0,note='';
 window.claude?.use?.('permissions').then(async p=>{if(p&&await p.state('speech')==='unavailable'){mic=false;if(S.view==='read'&&S.r)drawR()}}).catch(()=>{});
@@ -355,12 +356,13 @@ function newR(k){
   let id=-1,title=KIND[k][0],pic=[KIND[k][2]],steps;const q=a=>({t:'q',x:a[0],ok:a[1],o:mix(a.slice(1))});
   if(k==='lam')steps=Array.from({length:5},()=>({t:'do',...doStep()}));
   else{const L=LIB[k],seen=S.rd[k]||(S.rd[k]=[]);
-    if(k==='do'){let left=L.map((_,i)=>i).filter(i=>!seen.includes(i));if(left.length<5){seen.length=0;left=L.map((_,i)=>i)}id=mix(left).slice(0,5);steps=id.flatMap(i=>[{t:'line',x:L[i][0]},{...q(L[i]),rid:1}])}
-    else{let left=L.map((_,i)=>i).filter(i=>!seen.includes(i));if(!left.length){seen.length=0;left=L.map((_,i)=>i)}id=left[0];const b=L[id];title=b[0];pic=b[1];steps=[...b[2].map(x=>({t:'line',x})),...b[3].map(q)]}}
+    if(k==='do'){let left=L.map((_,i)=>i).filter(i=>!seen.includes(i));if(left.length<3){seen.length=0;left=L.map((_,i)=>i)}id=mix(left).slice(0,3);steps=mix([...id.map(i=>L[i]),dosuy(),dosuy()]).flatMap(z=>[{t:'line',x:z[0]},{...q(z),rid:1}])}
+    else if(MAUBAI[k]){id=[];const b=baimoi(k);title=b[0];pic=b[1];steps=[...b[2].map(x=>({t:'line',x})),...b[3].map(q)]}
+    else{let left=L.map((_,i)=>i).filter(i=>!seen.includes(i));if(!left.length){seen.length=0;left=L.map((_,i)=>i)}id=pick(left);const b=L[id];title=b[0];pic=b[1];steps=[...b[2].map(x=>({t:'line',x})),...b[3].map(q)]}}
   S.r={v:3,k,id,title,pic,steps,i:0,hit:[],tries:0,bad:[],wrong:0,fast:0,heard:0,p:0,back:false,t:Date.now()};note='';drawR()}
 const cur=()=>S.r.steps[S.r.i],esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 function menu(){S.r=null;stop();$('lib').hidden=false;$('sess').hidden=true;$('pg').style.visibility='hidden';coins();
-  $('lib').innerHTML='<h2>Tuệ An muốn đọc gì nào?</h2>'+Object.entries(KIND).map(([k,[a,b,s]])=>{const n=LIB[k]?.length,d=(S.rd[k]||[]).length;return`<button data-k="${k}"><i>${sp(s)}</i><span><b>${a}</b>${b}${n?`<br>Đã đọc ${d}/${n}`:''}</span></button>`}).join('')}
+  $('lib').innerHTML='<h2>Tuệ An muốn đọc gì nào?</h2>'+Object.entries(KIND).map(([k,[a,b,s]])=>{const n=LIB[k]?.length,d=(S.rd[k]||[]).length;return`<button data-k="${k}"><i>${sp(s)}</i><span><b>${a}</b>${b}${n&&!MAUBAI[k]?`<br>Đã đọc ${d}/${n}`:''}</span></button>`}).join('')}
 function drawR(){
   const r=S.r;if(!r)return menu();const s=cur(),line=s.t==='line';
   $('lib').hidden=true;$('sess').hidden=false;$('pg').style.visibility='';$('pg').firstChild.style.width=r.i/r.steps.length*100+'%';

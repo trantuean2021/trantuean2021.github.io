@@ -25,7 +25,7 @@ function docxong(t,fn,l='vi'){const co=t&&say(t,l,l==='en'?.8:.92),b=performance
 /* hết lượt thử: 4 đáp án được sai 3 lần, 3 đáp án được 2 lần, 2 đáp án được 1 lần. Bấm mò hết các ô thì không bao giờ được tính là đúng */
 const luotsai=n=>Math.min(3,n-1),saocon=(sao,hong,n)=>hong?Math.max(hong>n/2?0:1,Math.round(sao*(n-hong)/n)):sao;
 function quiz(n,make,stars,done,kq){let i=0,wrong=0,hong=0;const V=$('view');
-  const one=()=>{let sc=0;const q=make(i),talk=()=>q.say&&say(...q.say);let lock=false;
+  const one=()=>{let sc=0;const q=DACU.moi(()=>make(i),x=>x.ask+'|'+x.o[x.ok]),talk=()=>q.say&&say(...q.say);let lock=false;
     V.innerHTML=`<div class="pg"><i style="width:${i/n*100}%"></i></div><div class="ask">${q.ask}</div><p class="say" aria-live="polite">${q.msg||''}</p><div class="ops" style="grid-template-columns:repeat(${q.cols||q.o.length},minmax(0,1fr))">${q.o.map((h,j)=>`<button data-j="${j}">${h}</button>`).join('')}</div>`;
     later(talk,250);V.querySelectorAll('.hear').forEach(b=>b.onclick=talk);
     const tiep=()=>{tm.forEach(clearTimeout);tm=[];syn?.cancel();i++;if(i<n)return one();const st=saocon(stars,hong,n)+(wrong?0:1),g=kq?kq(wrong):'';thuong(st,done,[wrong?hong?`Có ${hong} câu chưa làm được.`:'':'Đúng hết ngay lần đầu, thêm 1 sao!',g].filter(Boolean).join('<br>'))};

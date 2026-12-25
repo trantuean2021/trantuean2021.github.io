@@ -20,3 +20,8 @@ function votay(){try{if(document.getElementById('dock')&&JSON.parse(localStorage
 function hoto(phu='',chu=HOTO){clearTimeout(_ho);document.getElementById('ho')?.remove();const e=document.createElement('div');e.id='ho';e.setAttribute('aria-hidden','true');e.innerHTML='<i class="tiaho"></i><div><b></b><p></p></div>';e.querySelector('b').textContent=chu;e.querySelector('p').textContent=phu||['Tuệ An giỏi quá!','Tuệ An siêu quá!','Tuyệt vời!','Hoan hô Tuệ An!'][Math.floor(Math.random()*4)];document.body.append(e);votay();confetti(16);_ho=setTimeout(()=>e.remove(),1700)}
 /* câu nào mở đầu bằng "Chính xác!" thì hô riêng, cao giọng và to hết cỡ, rồi mới đọc phần sau */
 function phat(t,v,rate,pitch){const d=(x,r,p)=>{const u=new SpeechSynthesisUtterance(x);u.voice=v;u.lang=v.lang;u.rate=r;u.pitch=p;u.volume=1;speechSynthesis.speak(u)};if(t.startsWith(HOTO)){d(HOTO,1,1.45);t=t.slice(HOTO.length).trim()}if(t)d(t,rate,pitch)}
+/* Sổ "đã gặp": nhớ 3000 câu gần nhất, để câu hỏi và bài đọc không lặp lại */
+const DACU=(()=>{const K='tuean-dagap',ma=s=>{let h=5381;s=String(s);for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};let L;try{L=JSON.parse(localStorage.getItem(K))||[]}catch{L=[]}
+return{vt:s=>L.lastIndexOf(ma(s)),co:(s,n=3000)=>{const i=L.lastIndexOf(ma(s));return i>=0&&i>=L.length-n},them:(...a)=>{L.push(...a.map(ma));if(L.length>3000)L=L.slice(-3000);try{localStorage.setItem(K,JSON.stringify(L))}catch{}},
+/* thử sinh nhiều câu, lấy câu chưa gặp; nếu gặp hết rồi thì lấy câu lâu nhất chưa gặp lại */
+moi(sinh,khoa,n=15){let q,b=1/0;for(let i=0;i<n&&b>=0;i++){const x=sinh(),v=this.vt(khoa(x));if(v<b){b=v;q=x}}this.them(khoa(q));return q}}})();
